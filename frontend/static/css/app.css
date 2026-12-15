@@ -1,0 +1,64 @@
+[x-cloak] {
+    display: none !important;
+}
+
+body {
+    font-family: "Segoe UI", system-ui, sans-serif;
+}
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 8px;
+    border-radius: 9999px;
+    font-size: 11px;
+    line-height: 1.5;
+    font-weight: 500;
+}
+
+.badge-slate {
+    background: rgba(51, 65, 85, 0.6);
+    color: #cbd5e1;
+}
+
+.badge-indigo {
+    background: rgba(99, 102, 241, 0.18);
+    color: #a5b4fc;
+}
+
+.badge-teal {
+    background: rgba(45, 212, 191, 0.18);
+    color: #5eead4;
+}
+
+.badge-amber {
+    background: rgba(251, 191, 36, 0.18);
+    color: #fcd34d;
+}
+
+.badge-rose {
+    background: rgba(251, 113, 133, 0.18);
+    color: #fda4af;
+}
+
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #0f172a;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #334155;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #475569;
+}
+
+canvas {
+    max-width: 100%;
+}

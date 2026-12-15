@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ЛитТренд — витрина читательских трендов</title>
+    <script src="/static/vendor/tailwind.min.js"></script>
+    <script src="/static/vendor/chart.umd.min.js"></script>
+    <script defer src="/static/vendor/alpine.min.js"></script>
+    <link rel="stylesheet" href="/static/css/app.css">
+</head>
+<body class="bg-slate-950 text-slate-100 antialiased">
+<div class="min-h-screen flex flex-col" x-data="litTrendApp()" x-init="init()">
+    <header class="border-b border-slate-800 bg-slate-900/80 backdrop-blur sticky top-0 z-20">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center gap-4">
+            <div class="flex items-center gap-3">
+                <div class="h-10 w-10 rounded-2xl bg-gradient-to-br from-indigo-500 via-violet-500 to-teal-400 shadow-lg shadow-indigo-500/20"></div>
+                <div>
+                    <div class="text-lg font-bold tracking-tight text-indigo-200">ЛитТренд</div>
+                    <div class="text-[11px] text-slate-400" x-text="statusText"></div>
+                </div>
+            </div>
+            <nav class="flex flex-wrap gap-1 ml-auto text-[13px]">
+                <template x-for="tab in tabs" :key="tab.id">
+                    <button class="px-3 py-1.5 rounded-lg transition whitespace-nowrap"
+                            :class="activeTab === tab.id ? 'bg-indigo-500 text-white shadow-md shadow-indigo-500/20' : 'text-slate-300 hover:bg-slate-800'"
+                            @click="selectTab(tab.id)" x-text="tab.label"></button>
+                </template>
+            </nav>
+        </div>
+    </header>
+
+    <div class="bg-slate-900/60 border-b border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 py-2 text-[11px] text-slate-400 flex flex-wrap items-center gap-x-5 gap-y-1">
+            <span>Срез: <span class="text-slate-200" x-text="meta?.as_of ?? '—'"></span></span>
+            <span>Книг в снимке: <span class="text-slate-200" x-text="meta?.counts?.dim_book ?? '—'"></span></span>
+            <span title="Произведения с языком оригинала «русский» (P407/P364 в Wikidata)">RU-произведения: <span class="text-teal-300" x-text="meta?.counts?.books_ru_language ?? '—'"></span></span>
+            <span title="Книги, у которых есть статья в русском разделе Википедии (включая переводы)">со статьёй RU: <span class="text-slate-200" x-text="meta?.counts?.books_ru_wikipedia ?? '—'"></span></span>
+            <span>В трендах: <span class="text-slate-200" x-text="meta?.counts?.mart_book_trend ?? '—'"></span></span>
+            <span>Кластеров: <span class="text-slate-200" x-text="meta?.counts?.clusters ?? '—'"></span></span>
+            <span>Схема v<span x-text="schemaVersion()"></span></span>
+            <span>Режим: <span :class="meta?.live_enabled ? 'text-teal-300' : 'text-slate-300'"
+                  x-text="meta?.live_enabled ? 'демо + живой тест' : 'офлайн-демо'"></span></span>
+            <div class="ml-auto flex items-center gap-1">
+                <span class="text-slate-500 mr-1">Контур:</span>
+                <template x-for="option in contourOptions" :key="option.id">
+                    <button class="px-2.5 py-1 rounded-md transition"
+                            :class="contour === option.id ? 'bg-slate-700 text-white' : 'text-slate-400 hover:bg-slate-800'"
+                            @click="setContour(option.id)" x-text="option.label"></button>
+                </template>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 pb-2 text-[11px] text-slate-500" x-text="contourNote()"></div>
+    </div>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-6">
+        <div x-show="error" class="mb-4 rounded-xl border border-rose-700 bg-rose-950/50 px-4 py-3 text-sm text-rose-200" x-text="error"></div>
+
+        <!-- Тренды сейчас -->
+        <section x-show="activeTab === 'now'">
+            <div class="flex flex-wrap items-end justify-between gap-3 mb-3">
+                <div>
+                    <h2 class="text-2xl font-semibold tracking-tight">Тренды сейчас</h2>
+                    <p class="text-sm text-slate-400 max-w-3xl">Автоматический рейтинг книг на подъёме: новые волны и вторая волна классики. Названия заранее не задаются — сигнал собирается из открытых источников.</p>
+                </div>
+                <div class="flex items-center gap-3">
+                    <span class="text-[11px] text-slate-500" x-text="updatedLabel('now')"></span>
+                    <button class="text-sm px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 disabled:opacity-50"
+                            :disabled="loading.now" @click="loadNow()"
+                            x-text="loading.now ? 'Обновление…' : 'Обновить'"></button>
+                </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-x-5 gap-y-2 mb-4 text-[11px] text-slate-400">
+                <div class="flex items-center gap-1">
+                    <span class="text-slate-500">Сортировка:</span>
+                    <button class="px-2 py-0.5 rounded" :class="trendSort === 'relevance' ? 'bg-slate-700 text-white' : 'hover:bg-slate-800'" @click="setTrendSort('relevance')">по релевантности</button>
+                    <button class="px-2 py-0.5 rounded" :class="trendSort === 'rank' ? 'bg-slate-700 text-white' : 'hover:bg-slate-800'" @click="setTrendSort('rank')">по рангу сигнала</button>
+                </div>
+                <div class="flex items-center gap-1">
+                    <span class="text-slate-500">Группировка:</span>
+                    <button class="px-2 py-0.5 rounded" :class="trendGroup === 'relevance' ? 'bg-slate-700 text-white' : 'hover:bg-slate-800'" @click="setTrendGroup('relevance')">полоса релевантности</button>
+                    <button class="px-2 py-0.5 rounded" :class="trendGroup === 'stream' ? 'bg-slate-700 text-white' : 'hover:bg-slate-800'" @click="setTrendGroup('stream')">источник</button>
+                    <button class="px-2 py-0.5 rounded" :class="trendGroup === 'contour' ? 'bg-slate-700 text-white' : 'hover:bg-slate-800'" @click="setTrendGroup('contour')">контур просмотров</button>
+                    <button class="px-2 py-0.5 rounded" :class="trendGroup === 'origin' ? 'bg-slate-700 text-white' : 'hover:bg-slate-800'" @click="setTrendGroup('origin')">происхождение</button>
+                    <button class="px-2 py-0.5 rounded" :class="trendGroup === 'completeness' ? 'bg-slate-700 text-white' : 'hover:bg-slate-800'" @click="setTrendGroup('completeness')">полнота данных</button>
+                </div>
+            </div>
+            <div class="flex flex-wrap gap-2 mb-4" x-show="trendGroups.length">
+                <template x-for="group in trendGroups" :key="group.dimension + group.key">
+                    <span class="badge badge-slate" x-text="groupLabel(group)"></span>
+                </template>
+            </div>
+            <div class="grid sm:grid-cols-3 gap-3 mb-5">
+                <div class="rounded-xl border border-slate-800 bg-slate-900/60 p-3">
+                    <div class="text-[11px] uppercase tracking-wide text-slate-500">Книг в выдаче</div>
+                    <div class="text-xl font-semibold" x-text="now.items.length"></div>
+                </div>
+                <div class="rounded-xl border border-slate-800 bg-slate-900/60 p-3">
+                    <div class="text-[11px] uppercase tracking-wide text-slate-500">Новые волны</div>
+                    <div class="text-xl font-semibold text-teal-300" x-text="countStream(now.items, 'new_wave')"></div>
+                </div>
+                <div class="rounded-xl border border-slate-800 bg-slate-900/60 p-3">
+                    <div class="text-[11px] uppercase tracking-wide text-slate-500">Вторая волна</div>
+                    <div class="text-xl font-semibold text-indigo-300" x-text="countStream(now.items, 'second_wave')"></div>
+                </div>
+            </div>
+            <div class="grid gap-3" x-show="now.items.length" x-cloak>
+                <template x-for="book in now.items" :key="book.book_id">
+                    <div class="rounded-2xl border border-slate-800 bg-slate-900/70 p-4 border-l-4" :class="streamAccent(book.stream)">
+                        <div class="flex flex-wrap items-start gap-3">
+                            <div class="flex-1 min-w-[240px]">
+                                <div class="font-semibold text-slate-50" x-text="book.title"></div>
+                                <div class="text-sm text-slate-400" x-text="book.author || 'автор не указан'"></div>
+                                <div class="mt-2 flex flex-wrap gap-2 text-[11px]">
+                                    <span class="badge" :class="streamClass(book.stream)" x-text="streamLabel(book.stream)"></span>
+                                    <span class="badge badge-slate" x-text="'год ' + (book.first_published_year ?? '—')"></span>
+                                    <span class="badge badge-slate" x-text="contourLabel(book)"></span>
+                                    <span class="badge" :class="originBadgeClass(book.origin)" x-text="book.origin_label || '—'"></span>
+                                    <span class="badge" :class="relevanceBandClass(book.relevance?.band)"
+                                          :title="relevanceTip(book)"
+                                          x-text="'релевантность ' + fmt(book.relevance?.total, 0)"></span>
+                                    <template x-for="flag in book.flags" :key="flag">
+                                        <span class="badge badge-indigo" x-text="flagLabel(flag)"></span>
+                                    </template>
+                                </div>
+                            </div>
+                            <div class="flex flex-wrap gap-4 text-center text-xs">
+                                <div :title="'Итоговый балл детектора трендов (условные единицы)'"><div class="text-slate-500">score</div><div class="text-base font-semibold" x-text="fmt(book.score)"></div></div>
+                                <div title="Z-оценка просмотров за 30 дней, в стандартных отклонениях"><div class="text-slate-500">Z30, σ</div><div class="text-base font-semibold" x-text="fmt(book.z_score_30)"></div></div>
+                                <div title="Ускорение: просмотры за 7 дней против 30, отношение"><div class="text-slate-500">A7/30, ×</div><div class="text-base font-semibold" x-text="fmt(book.accel_7_30)"></div></div>
+                                <div title="Доли просмотров за 30 дней: русскоязычный / мировой контур, %"><div class="text-slate-500">RU / мир, %</div><div class="text-base font-semibold" x-text="shareLabel(book)"></div></div>
+                            </div>
+                        </div>
+                        <div class="mt-3 flex flex-wrap items-center gap-3">
+                            <div class="flex-1 min-w-[200px]" x-show="book.opinion">
+                                <div class="h-2 rounded-full overflow-hidden bg-slate-800 flex">
+                                    <div class="bg-teal-400" :style="'width:' + (book.opinion?.positive_share || 0) + '%'"></div>
+                                    <div class="bg-slate-500" :style="'width:' + (book.opinion?.neutral_share || 0) + '%'"></div>
+                                    <div class="bg-rose-400" :style="'width:' + (book.opinion?.negative_share || 0) + '%'"></div>
+                                </div>
+                                <div class="text-[11px] text-slate-400 mt-1" x-text="opinionLine(book.opinion)"></div>
+                            </div>
+                            <div class="text-[11px] text-slate-500" x-show="!book.opinion">мнения читателей: нет данных</div>
+                            <button class="text-xs px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700" @click="openSeries(book.book_id, book.title)">Динамика</button>
+                            <button class="text-xs px-3 py-1.5 rounded-lg" :class="book.has_explain ? 'bg-indigo-500 hover:bg-indigo-400 text-white' : 'bg-slate-800 text-slate-500 cursor-not-allowed'"
+                                    :disabled="!book.has_explain" @click="openExplain(book.book_id)">Почему</button>
+                        </div>
+                        <div class="mt-2 text-[11px] text-slate-500" x-show="(book.reasons || []).length" x-text="'Основания: ' + (book.reasons || []).join('; ')"></div>
+                    </div>
+                </template>
+            </div>
+            <p class="text-slate-500 text-sm" x-show="!now.items.length && !loading.now">Сигналы трендов не найдены в снимке для выбранного контура.</p>
+        </section>
+
+        <!-- Вскоре взлетит -->
+        <section x-show="activeTab === 'rising'">
+            <div class="flex flex-wrap items-end justify-between gap-3 mb-4">
+                <div>
+                    <h2 class="text-2xl font-semibold tracking-tight">Вскоре взлетит</h2>
+                    <p class="text-sm text-slate-400 max-w-3xl">Ранние сигналы: ускорение интереса последней недели до выхода на массовый пик. Мировой контур обычно опережает русскоязычный — это и есть окно для решения о переиздании.</p>
+                </div>
+                <div class="flex items-center gap-3">
+                    <span class="text-[11px] text-slate-500" x-text="updatedLabel('rising')"></span>
+                    <button class="text-sm px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 disabled:opacity-50"
+                            :disabled="loading.rising" @click="loadRising()"
+                            x-text="loading.rising ? 'Обновление…' : 'Обновить'"></button>
+                </div>
+            </div>
+            <div class="grid gap-3" x-show="rising.items.length" x-cloak>
+                <template x-for="book in rising.items" :key="book.book_id">
+                    <div class="rounded-2xl border border-amber-900/60 bg-amber-950/20 p-4 border-l-4 border-l-amber-400">
+                        <div class="flex flex-wrap items-start gap-3">
+                            <div class="flex-1 min-w-[240px]">
+                                <div class="font-semibold text-slate-50" x-text="book.title"></div>
+                                <div class="text-sm text-slate-400" x-text="book.author || 'автор не указан'"></div>
+                                <div class="mt-2 flex flex-wrap gap-2 text-[11px]">
+                                    <span class="badge badge-amber" x-text="streamLabel(book.stream)"></span>
+                                    <span class="badge badge-slate" x-text="'год ' + (book.first_published_year ?? '—')"></span>
+                                    <span class="badge badge-slate" x-text="contourLabel(book)"></span>
+                                    <span class="badge" :class="originBadgeClass(book.origin)" x-text="book.origin_label || '—'"></span>
+                                </div>
+                            </div>
+                            <div class="flex flex-wrap gap-4 text-center text-xs">
+                                <div><div class="text-slate-500">A7/30</div><div class="text-base font-semibold text-amber-300" x-text="fmt(book.accel_7_30)"></div></div>
+                                <div><div class="text-slate-500">Z30</div><div class="text-base font-semibold" x-text="fmt(book.z_score_30)"></div></div>
+                                <div><div class="text-slate-500">RU / мир</div><div class="text-base font-semibold" x-text="shareLabel(book)"></div></div>
+                            </div>
+                            <div class="flex gap-2">
+                                <button class="text-xs px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700" @click="openSeries(book.book_id, book.title)">Динамика</button>
+                                <button class="text-xs px-3 py-1.5 rounded-lg" :class="book.has_explain ? 'bg-indigo-500 hover:bg-indigo-400 text-white' : 'bg-slate-800 text-slate-500 cursor-not-allowed'"
+                                        :disabled="!book.has_explain" @click="openExplain(book.book_id)">Почему</button>
+                            </div>
+                        </div>
+                    </div>
+                </template>
+            </div>
+            <p class="text-slate-500 text-sm" x-show="!rising.items.length && !loading.rising">Ранних сигналов нет в текущем снимке для выбранного контура.</p>
+        </section>
+
+        <!-- Кластеры -->
+        <section x-show="activeTab === 'clusters'">
+            <div class="flex flex-wrap items-end justify-between gap-3 mb-4">
+                <div>
+                    <h2 class="text-2xl font-semibold tracking-tight">Кластеры читательских ниш</h2>
+                    <p class="text-sm text-slate-400 max-w-3xl">Гибридная кластеризация: метаданные (регион, жанр, форма, десятилетие, язык), направления и темы мнений. Если текстов отзывов нет, остаётся устойчивый fallback по метаданным.</p>
+                </div>
+                <div class="flex items-center gap-3">
+                    <span class="text-[11px] text-slate-500" x-text="updatedLabel('clusters')"></span>
+                    <button class="text-sm px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 disabled:opacity-50"
+                            :disabled="loading.clusters" @click="loadClusters()"
+                            x-text="loading.clusters ? 'Обновление…' : 'Обновить'"></button>
+                </div>
+            </div>
+            <p class="text-xs text-slate-500 mb-4" x-show="clusters.run_id">Срез <span x-text="clusters.as_of ?? '—'"></span> · кластеров <span x-text="clusters.count ?? 0"></span></p>
+            <details class="mb-4 text-[11px] text-slate-500" x-show="clusters.run_id">
+                <summary class="cursor-pointer">Технические детали прогона</summary>
+                <p class="mt-1" x-text="'Прогон: ' + clusters.run_id"></p>
+            </details>
+            <p class="text-xs text-slate-500 mb-4" x-show="contour !== 'all'">Показаны кластеры, в которых есть книги с сигналом выбранного контура.</p>
+            <div class="grid md:grid-cols-2 gap-4" x-show="(clusters.clusters || []).length" x-cloak>
+                <template x-for="cluster in clusters.clusters" :key="cluster.cluster_id">
+                    <article class="rounded-2xl border border-slate-800 bg-slate-900/60 p-4 flex flex-col">
+                        <div class="flex items-start justify-between gap-2">
+                            <div>
+                                <div class="text-[11px] uppercase tracking-wide text-slate-500">читательская ниша</div>
+                                <h3 class="font-semibold text-slate-100" x-text="cluster.label || 'без названия'"></h3>
+                            </div>
+                            <span class="flex flex-col items-end gap-1 shrink-0">
+                                <span class="badge badge-indigo" x-text="cluster.size + ' книг'"></span>
+                                <span class="badge badge-teal" x-show="cluster.trend_books" x-text="'в тренде ' + cluster.trend_books"></span>
+                            </span>
+                        </div>
+                        <div class="mt-2 flex flex-wrap gap-1">
+                            <template x-for="(term, ti) in (cluster.top_terms || [])" :key="ti">
+                                <span class="badge badge-slate" x-text="term"></span>
+                            </template>
+                        </div>
+                        <div class="mt-3">
+                            <div class="h-2 rounded-full overflow-hidden bg-slate-800 flex">
+                                <div class="bg-indigo-400" :style="'width:' + ruPercent(cluster) + '%'"></div>
+                                <div class="bg-teal-400" :style="'width:' + (100 - ruPercent(cluster)) + '%'"></div>
+                            </div>
+                            <div class="text-[11px] text-slate-400 mt-1" x-text="'просмотры за 30 дней: RU ' + fmtInt(cluster.ru_views) + ' · мир ' + fmtInt(cluster.world_views)"></div>
+                        </div>
+                        <div class="mt-3 space-y-1 text-sm flex-1">
+                            <template x-for="book in (cluster.books || [])" :key="book.book_id">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="flex items-center gap-1.5 min-w-0">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-teal-400 shrink-0" x-show="book.in_trend" title="книга в текущем тренде"></span>
+                                        <span class="text-slate-300 truncate" x-text="book.title"></span>
+                                    </span>
+                                    <span class="text-[11px] text-slate-500 shrink-0" x-text="fmtInt(book.views_30)"></span>
+                                </div>
+                            </template>
+                        </div>
+                        <div class="text-[11px] text-slate-500 mt-2" x-show="cluster.books.length < cluster.size" x-text="'показаны ' + cluster.books.length + ' из ' + cluster.size + ' книг'"></div>
+                    </article>
+                </template>
+            </div>
+            <p class="text-slate-500 text-sm" x-show="!clusters.clusters.length && !loading.clusters">Кластеры ещё не рассчитаны. Выполните <span class="text-slate-300">python scripts/build_clusters.py</span>.</p>
+        </section>
+
+        <!-- OLAP-направления -->
+        <section x-show="activeTab === 'directions'">
+            <h2 class="text-2xl font-semibold tracking-tight mb-1">Направления (OLAP-срезы)</h2>
+            <p class="text-sm text-slate-400 mb-4 max-w-3xl">Агрегация спроса по странам и традициям, жанрам и формам. Выбор направления раскрывает книги (Drill-down), а счётчики показывают, сколько книг реально стоит за цифрой.</p>
+            <div class="grid lg:grid-cols-2 gap-4">
+                <div class="space-y-2">
+                    <template x-for="d in directions.items" :key="d.direction_id">
+                        <button class="w-full text-left rounded-xl border p-3 transition"
+                                :class="directionDetail?.direction?.direction_id === d.direction_id ? 'border-indigo-500 bg-slate-900' : 'border-slate-800 bg-slate-900/60 hover:border-slate-700'"
+                                @click="openDirection(d.direction_id)">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="font-medium" x-text="fieldLabel(d.macro_region) + ' · ' + fieldLabel(d.genre)"></span>
+                                <span class="text-xs text-slate-400" x-text="'score ' + fmt(d.score)"></span>
+                            </div>
+                            <div class="text-xs text-slate-400 mt-1" x-text="'в направлении ' + (d.books_total ?? 0) + ' книг · в тренде ' + (d.trend_books ?? 0) + ' · с RU-сигналом ' + (d.ru_books ?? 0) + ' · с мировым ' + (d.world_books ?? 0)"></div>
+                            <div class="text-[11px] text-slate-500 mt-1" x-text="'просмотры RU ' + fmtInt(d.ru_views) + ' / мир ' + fmtInt(d.world_views)"></div>
+                        </button>
+                    </template>
+                    <p class="text-slate-500 text-sm" x-show="!directions.items.length">Направления не найдены.</p>
+                </div>
+                <div class="rounded-xl border border-slate-800 bg-slate-900/60 p-4" x-show="directionDetail">
+                    <div class="font-semibold mb-1" x-text="directionDetail ? (fieldLabel(directionDetail.direction.macro_region) + ' · ' + fieldLabel(directionDetail.direction.genre)) : ''"></div>
+                    <div class="text-[11px] text-slate-400 mb-2" x-show="directionDetail"
+                         x-text="'в направлении ' + (directionDetail?.direction?.books_total ?? 0) + ' книг · в тренде ' + (directionDetail?.direction?.trend_books ?? 0) + ' · с RU-сигналом ' + (directionDetail?.direction?.ru_books ?? 0) + ' · с мировым ' + (directionDetail?.direction?.world_books ?? 0)"></div>
+                    <canvas id="directionChart" height="140"></canvas>
+                    <div class="mt-3 max-h-72 overflow-y-auto text-sm divide-y divide-slate-800">
+                        <template x-for="b in (directionDetail?.books || [])" :key="b.book_id">
+                            <div class="flex items-center justify-between gap-2 py-1.5">
+                                <span class="truncate" x-text="b.title"></span>
+                                <span class="flex items-center gap-1 shrink-0">
+                                    <span class="badge" :class="b.in_trend ? 'badge-teal' : 'badge-slate'" x-text="b.in_trend ? 'в тренде' : 'фон'"></span>
+                                    <span class="badge" :class="b.quality_status === 'ok' ? 'badge-slate' : 'badge-amber'" x-show="b.quality_status !== 'ok'" x-text="qualityLabel(b.quality_status)"></span>
+                                    <span class="text-xs text-slate-400" x-text="'доля ' + (b.share * 100).toFixed(1) + '%'"></span>
+                                </span>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+                <div class="rounded-xl border border-slate-800 bg-slate-900/60 p-4" x-show="!directionDetail">
+                    <div class="text-sm text-slate-400">Выберите направление слева, чтобы раскрыть книги и динамику.</div>
+                </div>
+            </div>
+            <div class="mt-6 grid md:grid-cols-2 gap-4">
+                <div class="rounded-xl border border-slate-800 bg-slate-900/60 p-4">
+                    <div class="font-semibold mb-2">Срез по контуру (Slice)</div>
+                    <div class="flex gap-2 mb-3">
+                        <button class="px-3 py-1 rounded-lg text-sm" :class="slice.contour === 'RU' ? 'bg-indigo-500 text-white' : 'bg-slate-800'" @click="setSliceContour('RU')">RU</button>
+                        <button class="px-3 py-1 rounded-lg text-sm" :class="slice.contour === 'World' ? 'bg-indigo-500 text-white' : 'bg-slate-800'" @click="setSliceContour('World')">Мир</button>
+                    </div>
+                    <div class="max-h-64 overflow-y-auto text-sm divide-y divide-slate-800">
+                        <template x-for="row in slice.items" :key="row.book_id">
+                            <div class="flex items-center justify-between py-1.5">
+                                <span class="truncate" x-text="row.title"></span>
+                                <span class="text-xs text-slate-400 shrink-0" x-text="fmtInt(row.views_count)"></span>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+                <div class="rounded-xl border border-slate-800 bg-slate-900/60 p-4">
+                    <div class="font-semibold mb-2">Roll-up: книга → жанр → регион → итог</div>
+                    <div class="max-h-64 overflow-y-auto text-sm divide-y divide-slate-800">
+                        <template x-for="(row, i) in rollupSample" :key="i">
+                            <div class="flex items-center justify-between py-1.5">
+                                <span class="text-slate-300" x-text="rollupLabel(row)"></span>
+                                <span class="text-xs text-slate-400" x-text="fmtInt(row.views_count)"></span>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Нобелевский кейс -->
+        <section x-show="activeTab === 'nobel'">
+            <h2 class="text-2xl font-semibold tracking-tight mb-1">Нобелевский кейс</h2>
+            <p class="text-sm text-slate-400 mb-2 max-w-3xl">Официальная формулировка — по ссылке комитета; карточка сопоставляет её с живой реакцией читателей. Это проверяемый пример связи «премия → интерес».</p>
+            <a class="text-sm text-indigo-300 underline" :href="nobel.official_reference" target="_blank" rel="noopener">NobelPrize.org: литература</a>
+            <p class="text-xs text-slate-500 mt-1" x-text="nobel.note"></p>
+            <label class="flex items-center gap-2 text-xs text-slate-400 mt-3 mb-4 cursor-pointer">
+                <input type="checkbox" x-model="nobelIncludeIncomplete" @change="loadNobel()">
+                показывать неполные записи (без автора или года) с пометкой
+            </label>
+            <div class="grid gap-3" x-show="nobel.items.length" x-cloak>
+                <template x-for="book in nobel.items" :key="book.book_id">
+                    <div class="rounded-2xl border border-slate-800 bg-slate-900/70 p-4">
+                        <div class="flex flex-wrap items-start gap-3">
+                            <div class="flex-1 min-w-[240px]">
+                                <div class="font-semibold text-slate-50" x-text="book.title"></div>
+                                <div class="text-sm text-slate-400" x-text="book.author || 'автор не указан'"></div>
+                                <div class="mt-2 flex flex-wrap gap-2 text-[11px]">
+                                    <span class="badge badge-slate" x-text="'год ' + (book.first_published_year ?? '—')"></span>
+                                    <span class="badge badge-amber" x-show="book.award_year" x-text="'Нобель ' + book.award_year"></span>
+                                    <span class="badge badge-slate" x-show="book.stream" x-text="streamLabel(book.stream)"></span>
+                                    <span class="badge badge-rose" x-show="book.data_status === 'incomplete'" title="Нет автора или года публикации — запись помечена как неполная">данные неполные</span>
+                                </div>
+                                <p class="text-[11px] text-slate-500 mt-1" x-show="book.award_motivation" x-text="'Формулировка премии: ' + book.award_motivation"></p>
+                            </div>
+                            <div class="text-center text-xs">
+                                <div class="text-slate-500">Z30</div>
+                                <div class="text-base font-semibold" x-text="fmt(book.z_score_30)"></div>
+                            </div>
+                            <div class="flex-1 min-w-[160px]" x-show="book.opinion">
+                                <div class="h-2 rounded-full overflow-hidden bg-slate-800 flex">
+                                    <div class="bg-teal-400" :style="'width:' + (book.opinion?.positive_share || 0) + '%'"></div>
+                                    <div class="bg-slate-500" :style="'width:' + (book.opinion?.neutral_share || 0) + '%'"></div>
+                                    <div class="bg-rose-400" :style="'width:' + (book.opinion?.negative_share || 0) + '%'"></div>
+                                </div>
+                                <div class="text-[11px] text-slate-400 mt-1" x-text="opinionLine(book.opinion)"></div>
+                            </div>
+                            <div class="flex gap-2">
+                                <a class="text-xs px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700" :href="book.wikipedia_url" target="_blank" rel="noopener" x-show="book.wikipedia_url">Википедия</a>
+                                <button class="text-xs px-3 py-1.5 rounded-lg" :class="book.has_explain ? 'bg-indigo-500 hover:bg-indigo-400 text-white' : 'bg-slate-800 text-slate-500 cursor-not-allowed'"
+                                        :disabled="!book.has_explain" @click="openExplain(book.book_id)">Почему</button>
+                            </div>
+                        </div>
+                    </div>
+                </template>
+            </div>
+            <p class="text-slate-500 text-sm" x-show="!nobel.items.length && !loading.nobel">Нобелевские книги не найдены в снимке.</p>
+        </section>
+
+        <!-- Поиск по названию -->
+        <section x-show="activeTab === 'search'">
+            <h2 class="text-2xl font-semibold tracking-tight mb-1">Поиск по названию (вторичный режим)</h2>
+            <p class="text-sm text-slate-400 mb-4 max-w-3xl">Офлайн-поиск по снимку без сети. Это дополнение к основному сценарию: система уже знает тренды, а поиск нужен для проверки конкретной книги.</p>
+            <div class="flex flex-wrap gap-2 mb-2">
+                <input class="flex-1 min-w-[220px] rounded-lg bg-slate-900 border border-slate-700 px-3 py-2 text-sm" placeholder="Название книги" x-model="search.query" @keydown.enter="runSearch()">
+                <button class="px-4 py-2 rounded-lg bg-indigo-500 hover:bg-indigo-400 text-sm font-medium" @click="runSearch()">Найти в снимке</button>
+            </div>
+            <label class="flex items-center gap-2 text-xs text-slate-400 mb-4 cursor-pointer">
+                <input type="checkbox" x-model="search.includeService" @change="runSearch()">
+                показывать служебные и нелитературные записи (они помечаются)
+            </label>
+            <div class="grid gap-2 mb-6" x-show="search.done">
+                <template x-for="hit in search.items" :key="hit.book_id">
+                    <div class="rounded-xl border border-slate-800 bg-slate-900/60 p-3 flex items-center justify-between gap-3">
+                        <div class="min-w-0">
+                            <div class="font-medium truncate" x-text="hit.title"></div>
+                            <div class="text-xs text-slate-400" x-text="(hit.author || '—') + ' · ' + (hit.first_published_year ?? '—') + ' · ' + (hit.language || '')"></div>
+                        </div>
+                        <div class="flex items-center gap-2 shrink-0">
+                            <span class="badge" :class="hit.quality_status === 'ok' ? 'badge-teal' : 'badge-amber'" x-text="qualityLabel(hit.quality_status)"></span>
+                            <button class="text-xs px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700" @click="openExplain(hit.book_id)">Карточка</button>
+                        </div>
+                    </div>
+                </template>
+                <p class="text-slate-500 text-sm" x-show="!search.items.length">Совпадений в снимке нет.</p>
+            </div>
+
+            <div class="rounded-2xl border border-teal-900/60 bg-teal-950/20 p-4" x-show="meta?.live_enabled">
+                <div class="font-semibold mb-2">Живой тест одного запроса</div>
+                <div class="flex flex-wrap gap-2 mb-3">
+                    <input class="flex-1 min-w-[200px] rounded-lg bg-slate-900 border border-slate-700 px-3 py-2 text-sm" placeholder="Название книги" x-model="live.title">
+                    <input class="w-48 rounded-lg bg-slate-900 border border-slate-700 px-3 py-2 text-sm" placeholder="Автор (необязательно)" x-model="live.author">
+                    <button class="px-4 py-2 rounded-lg bg-teal-500 hover:bg-teal-400 text-slate-950 text-sm font-medium disabled:opacity-50" :disabled="live.loading || live.title.trim().length < 2" @click="runLive()">
+                        <span x-text="live.loading ? 'Идёт запрос...' : 'Живой поиск'"></span>
+                    </button>
+                </div>
+                <p class="text-xs text-slate-400 mb-3" x-text="live.result?.note || 'Запрос идёт к Fantlab, Лабиринту и Goodreads. Результат не пишется в снимок.'"></p>
+                <div x-show="live.error" class="text-sm text-rose-300 mb-2" x-text="live.error"></div>
+                <div x-show="live.result" class="space-y-2">
+                    <div class="text-sm" x-text="'Итог: ' + opinionLine(live.result?.overall)"></div>
+                    <div class="text-xs text-slate-400" x-show="(live.result?.degraded || []).length" x-text="'Недоступны: ' + (live.result?.degraded || []).join(', ')"></div>
+                    <template x-for="s in (live.result?.sources || [])" :key="s.site">
+                        <div class="rounded-lg border border-slate-800 bg-slate-900/60 p-3 text-sm">
+                            <div class="flex items-center justify-between">
+                                <span class="font-medium" x-text="s.site + ' (' + s.review_count + ')'"></span>
+                                <a class="text-xs text-indigo-300 underline" :href="s.url" target="_blank" rel="noopener" x-show="s.url">источник</a>
+                            </div>
+                            <div class="text-xs text-slate-400 mt-1" x-text="'позитив ' + Math.round(s.positive_share) + '% · нейтрально ' + Math.round(s.neutral_share) + '% · негатив ' + Math.round(s.negative_share) + '%'"></div>
+                        </div>
+                    </template>
+                </div>
+            </div>
+        </section>
+
+        <!-- Сравнение ML-моделей -->
+        <section x-show="activeTab === 'models'">
+            <h2 class="text-2xl font-semibold tracking-tight mb-1">Сравнение ML-моделей</h2>
+            <p class="text-sm text-slate-400 mb-4 max-w-3xl">Честный групповой протокол (GroupShuffleSplit по book_id и user_id) против уязвимого разбиения на локальном датасете UCSD. На этом датасете разница между протоколами мала (до 1,2 п.п. F1-macro), то есть утечка не маскирует слабый baseline: низкое качество — ограничение признаков и разметки.</p>
+            <p class="text-rose-300 text-sm" x-show="models && !models.available" x-text="models?.note"></p>
+            <div x-show="models?.available">
+                <div class="flex flex-wrap gap-3 text-xs text-slate-400 mb-3">
+                    <span x-text="'Датасет: ' + (models?.dataset || '—')"></span>
+                    <span x-show="models?.dataset_sha256" x-text="'SHA-256: ' + (models?.dataset_sha256 || '').slice(0, 12) + '…'"></span>
+                    <span x-show="models?.created_at" x-text="'Отчёт: ' + models?.created_at"></span>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="min-w-full text-sm border border-slate-800 rounded-xl overflow-hidden">
+                        <thead class="bg-slate-900 text-slate-300">
+                            <tr>
+                                <th class="px-3 py-2 text-left">Модель</th>
+                                <th class="px-3 py-2 text-left">Протокол</th>
+                                <th class="px-3 py-2 text-right">accuracy</th>
+                                <th class="px-3 py-2 text-right">F1-macro</th>
+                                <th class="px-3 py-2 text-right">F1-weighted</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <template x-for="row in (models?.rows || [])" :key="row.model + row.protocol_key">
+                                <tr class="border-t border-slate-800">
+                                    <td class="px-3 py-1.5">
+                                        <div class="font-medium" x-text="row.label || row.model"></div>
+                                        <div class="text-[11px] text-slate-500" x-text="row.family || ''"></div>
+                                    </td>
+                                    <td class="px-3 py-1.5 text-slate-400" x-text="row.protocol"></td>
+                                    <td class="px-3 py-1.5 text-right" x-text="fmt(row.metric?.accuracy, 4)"></td>
+                                    <td class="px-3 py-1.5 text-right" x-text="fmt(row.metric?.f1_macro, 4)"></td>
+                                    <td class="px-3 py-1.5 text-right" x-text="fmt(row.metric?.f1_weighted, 4)"></td>
+                                </tr>
+                            </template>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="text-xs text-slate-400 mt-3" x-text="models?.note || 'Метрики воспроизводимы: RANDOM_STATE зафиксирован, отчёт хранится в data/results.'"></p>
+            </div>
+            <div class="mt-5 rounded-xl border border-slate-800 bg-slate-900/60 p-4" x-show="(models?.unavailable || []).length">
+                <div class="text-sm font-semibold text-amber-300 mb-2">Модели, зафиксированные как ограничение</div>
+                <div class="space-y-1">
+                    <template x-for="item in (models?.unavailable || [])" :key="item.model">
+                        <div class="text-xs text-slate-400">
+                            <span class="text-slate-200" x-text="item.label || item.model"></span>
+                            <span x-text="' — ' + (item.reason || 'нет причины')"></span>
+                        </div>
+                    </template>
+                </div>
+                <p class="text-[11px] text-slate-500 mt-2">Нейросети не имитируются: если окружение не готово, модель честно помечается skipped.</p>
+            </div>
+        </section>
+
+        <!-- Как это работает -->
+        <section x-show="activeTab === 'how'">
+            <h2 class="text-2xl font-semibold tracking-tight mb-1">Как это работает</h2>
+            <p class="text-sm text-slate-400 mb-6 max-w-3xl">Система идёт от обратного: не ищет по известному названию, а сама находит книги на подъёме и объясняет причины. Ниже — простое объяснение и сворачиваемые технические детали.</p>
+
+            <div class="grid md:grid-cols-2 gap-4 mb-4">
+                <div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-4">
+                    <h3 class="font-semibold text-indigo-300 mb-2">Что мы измеряем и откуда берём цифры</h3>
+                    <ul class="space-y-2 text-sm text-slate-300 list-disc list-inside">
+                        <li><span class="text-slate-100">Просмотры</span> — сколько раз за день открывали статью книги в Википедии (данные Wikimedia Pageviews). Это публичный, воспроизводимый сигнал интереса.</li>
+                        <li><span class="text-slate-100">Рост (Z-оценка)</span> — насколько текущий интерес выше обычного уровня самой книги, а не в абсолютных числах. Так известная классика не забивает новинки.</li>
+                        <li><span class="text-slate-100">Ускорение</span> — сравнение последней недели с последним месяцем: показывает, что интерес разгоняется прямо сейчас.</li>
+                        <li><span class="text-slate-100">Мнения</span> — тональность и темы из отзывов Фантлаба, Лабиринта и Goodreads; метрика не выдумывается, а считается по текстам.</li>
+                    </ul>
+                </div>
+                <div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-4">
+                    <h3 class="font-semibold text-indigo-300 mb-2">Контур RU / Мир — это про читателей, а не про язык книги</h3>
+                    <p class="text-sm text-slate-300">Контур <span class="text-slate-100">RU</span> и <span class="text-slate-100">Мир</span> задаётся долей просмотров в русском и мировых разделах Википедии. Одна и та же книга может быть мировой классикой, которую активно читают по-русски.</p>
+                    <p class="text-sm text-slate-300 mt-2">Отдельная ось — <span class="text-slate-100">происхождение</span>: русскоязычное произведение (язык оригинала — русский), перевод или охват RU, мировая литература. На карточках это разные метки, и их не нужно путать.</p>
+                </div>
+            </div>
+
+            <div class="space-y-2">
+                <details class="rounded-2xl border border-slate-800 bg-slate-900/60">
+                    <summary class="cursor-pointer px-4 py-3 font-semibold text-indigo-300">Этапы обработки данных</summary>
+                    <ol class="px-6 pb-4 space-y-2 text-sm text-slate-300 list-decimal list-inside">
+                        <li>Сбор открытых данных: Wikimedia Pageviews, Wikidata, NobelPrize.org, OpenLibrary, RSS и русскоязычные списки книг (Фантлаб, Лабиринт, LiveLib).</li>
+                        <li>Таблицы «Звезда»: книга, автор, направление, дата, источник и ежедневный факт интереса.</li>
+                        <li>Метрики: z-оценка за 30 дней, ускорение 7/30, базовое отношение и доли RU/мир.</li>
+                        <li>Детерминированный детектор потоков: новая волна, вторая волна, ранний сигнал.</li>
+                        <li>Мнения читателей: тональность, темы и контрастные слова по отзывам.</li>
+                        <li>Кластеризация ниш: метаданные, направления и темы мнений с понятным fallback.</li>
+                        <li>Экспертный слой «Почему»: факты-триггеры и утверждения только со ссылкой на источник.</li>
+                    </ol>
+                </details>
+                <details class="rounded-2xl border border-slate-800 bg-slate-900/60">
+                    <summary class="cursor-pointer px-4 py-3 font-semibold text-indigo-300">Модель данных и OLAP (технические детали)</summary>
+                    <div class="px-6 pb-4 text-sm text-slate-300">
+                        <p>Факт <span class="text-slate-100">fact_interest_daily</span> хранит ежедневные просмотры и упоминания. Измерения: <span class="text-slate-100">dim_book</span>, <span class="text-slate-100">dim_author</span>, <span class="text-slate-100">dim_direction</span>, <span class="text-slate-100">dim_date</span>, <span class="text-slate-100">dim_source</span>. Витрины: тренды, мнения, карточки «Почему», кластеры, направления.</p>
+                        <p class="mt-2">SQLite отвечает за оперативный слой и кэш, DuckDB — за OLAP-аналитику: Roll-up, Drill-down, Slice и Dice.</p>
+                    </div>
+                </details>
+                <details class="rounded-2xl border border-slate-800 bg-slate-900/60">
+                    <summary class="cursor-pointer px-4 py-3 font-semibold text-indigo-300">Честность метрик и правила источников</summary>
+                    <div class="px-6 pb-4 text-sm text-slate-300 space-y-2">
+                        <p>Один и тот же датасет оценивается тремя протоколами: уязвимое случайное разбиение и два групповых — по книге и по пользователю. Групповой протокол не подглядывает в те же книги и отзывы; на этом датасете разница между протоколами мала (до 1,2 п.п.), поэтому низкий F1 — ограничение признаков и данных, а не артефакт разбиения.</p>
+                        <p>Нейросетевые модели не подменяются заглушками: при отсутствии зависимостей они попадают в отчёт как skipped с причиной.</p>
+                        <ul class="list-disc list-inside space-y-1">
+                            <li>Нет ссылки и источника — нет утверждения в карточке.</li>
+                            <li>Ссылки проверяются на публичный http(s), служебные подписи отбрасываются.</li>
+                            <li>Кулинарные книги, инструкции и справочники помечаются как нелитературные и не попадают в основной рейтинг.</li>
+                            <li>Недоступный источник помечается degraded, а не имитируется.</li>
+                        </ul>
+                    </div>
+                </details>
+                <details class="rounded-2xl border border-slate-800 bg-slate-900/60">
+                    <summary class="cursor-pointer px-4 py-3 font-semibold text-indigo-300">Ограничения данных</summary>
+                    <div class="px-6 pb-4 text-sm text-slate-300 space-y-2">
+                        <p>В отзывах хранится дата сбора, а не дата написания, поэтому временной контраст «тренд против фона» недоступен — считаются только пространственные и полярные контрасты.</p>
+                        <p>Просмотры Википедии — прокси интереса, а не продажи. Язык оригинала и награды приходят из Wikidata и могут быть неполными; такие записи помечаются как неполные, а не заполняются выдуманными значениями.</p>
+                    </div>
+                </details>
+            </div>
+        </section>
+    </main>
+
+    <!-- Explain modal -->
+    <div class="fixed inset-0 z-30 flex items-start justify-center p-4 overflow-y-auto" x-show="explain.open" x-cloak @keydown.escape.window="explain.open = false">
+        <div class="fixed inset-0 bg-black/60" @click="explain.open = false"></div>
+        <div class="relative mt-8 w-full max-w-3xl rounded-2xl border border-slate-700 bg-slate-900 p-5">
+            <div class="flex items-start justify-between gap-4 mb-3">
+                <div>
+                    <div class="text-lg font-semibold" x-text="explain.data?.title || 'Карточка «Почему»'"></div>
+                    <div class="text-xs text-slate-400" x-text="explainMeta()"></div>
+                </div>
+                <button class="text-slate-400 hover:text-slate-200" @click="explain.open = false">Закрыть</button>
+            </div>
+            <p x-show="explain.loading" class="text-sm text-slate-400">Загрузка...</p>
+            <p x-show="explain.error" class="text-sm text-rose-300" x-text="explain.error"></p>
+            <template x-if="explain.data">
+                <div>
+                    <p class="text-xs text-slate-500 mb-3" x-text="explain.data.card?.disclaimer"></p>
+                    <div class="text-sm mb-4 rounded-xl border border-indigo-900/60 bg-slate-950/50 p-3"
+                         x-show="explain.data.card?.summary">
+                        <div class="text-[11px] uppercase tracking-wide text-indigo-300 mb-1">Суть в 2–3 строках</div>
+                        <p class="text-slate-100" x-text="explain.data.card?.summary"></p>
+                    </div>
+                    <template x-for="section in (explain.data.card?.sections || [])" :key="section.code">
+                        <div class="mb-4">
+                            <div class="text-sm font-semibold text-indigo-300 mb-1" x-text="section.title"></div>
+                            <template x-for="(row, ri) in claimRows(section)" :key="section.code + '-r' + ri">
+                                <div>
+                                    <div class="text-[11px] uppercase tracking-wide text-slate-500 mt-3 mb-1 border-t border-slate-800 pt-2"
+                                         x-show="row.header" x-text="row.header"></div>
+                                    <div class="mb-2" x-show="row.claim">
+                                        <div class="text-sm" x-text="row.claim?.text"></div>
+                                        <div class="text-[11px] text-slate-500">
+                                            <span x-show="row.claim && row.claim.confidence !== 'high'"
+                                                  x-text="'уверенность: ' + (row.claim?.confidence || '')"></span>
+                                            <template x-for="(ev, ei) in (row.claim?.evidence || [])" :key="'ev' + ri + '-' + ei">
+                                                <span>
+                                                    · <a class="text-indigo-300 underline" :href="ev.source_url" target="_blank" rel="noopener" x-show="ev.source_url"
+                                                         :title="ev.source_ref" x-text="ev.source_name || ev.source_kind"></a>
+                                                    <span x-show="!ev.source_url" :title="ev.source_ref" x-text="ev.source_name || ev.source_kind"></span>
+                                                </span>
+                                            </template>
+                                        </div>
+                                    </div>
+                                </div>
+                            </template>
+                            <details class="mt-1 rounded-lg border border-slate-800/80 bg-slate-950/40 p-2"
+                                     x-show="section.code === 'opinions' && contrastTerms().length">
+                                <summary class="cursor-pointer text-[11px] uppercase tracking-wide text-slate-500">Контрастные слова</summary>
+                                <div class="mt-2 space-y-2">
+                                    <div x-show="contrastGroups().ru.length">
+                                        <div class="text-[11px] text-slate-500 mb-1">русскоязычные отзывы</div>
+                                        <div class="flex flex-wrap gap-1">
+                                            <template x-for="(t, ti) in contrastGroups().ru" :key="'ru' + ti">
+                                                <span class="badge badge-slate" x-text="t.term + ' (' + fmt(t.log_odds) + ')'"></span>
+                                            </template>
+                                        </div>
+                                    </div>
+                                    <div x-show="contrastGroups().en.length">
+                                        <div class="text-[11px] text-slate-500 mb-1">англоязычные отзывы</div>
+                                        <div class="flex flex-wrap gap-1">
+                                            <template x-for="(t, ti) in contrastGroups().en" :key="'en' + ti">
+                                                <span class="badge badge-slate" x-text="t.term + ' (' + fmt(t.log_odds) + ')'"></span>
+                                            </template>
+                                        </div>
+                                    </div>
+                                </div>
+                            </details>
+                            <details class="mt-1 border-t border-slate-800 pt-2" x-show="reviewClaims(section).length">
+                                <summary class="cursor-pointer text-[11px] text-slate-500">Примеры отзывов (<span x-text="reviewClaims(section).length"></span>)</summary>
+                                <div class="mt-2 space-y-1">
+                                    <template x-for="(claim, ci) in reviewClaims(section)" :key="'r' + ci">
+                                        <p class="text-xs text-slate-400">
+                                            <span x-text="claim.text"></span>
+                                            <template x-for="(ev, ei) in claim.evidence" :key="ei">
+                                                <a class="text-indigo-300 underline ml-1" :href="ev.source_url" target="_blank" rel="noopener" x-show="ev.source_url" x-text="'[' + (ev.source_name || ev.source_kind) + ']'"></a>
+                                            </template>
+                                        </p>
+                                    </template>
+                                </div>
+                            </details>
+                        </div>
+                    </template>
+                    <details class="mb-2" x-show="(explain.data.sources || []).length">
+                        <summary class="cursor-pointer text-sm font-semibold text-indigo-300">Источники (<span x-text="(explain.data.sources || []).length"></span>)</summary>
+                        <div class="flex flex-wrap gap-2 mt-2">
+                            <template x-for="(s, si) in explain.data.sources" :key="si">
+                                <a class="text-xs px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-indigo-200" :href="s.url" target="_blank" rel="noopener" x-text="s.name || s.url"></a>
+                            </template>
+                        </div>
+                    </details>
+                    <p class="text-[11px] text-slate-500 mt-3" x-text="explain.data.coverage_note"></p>
+                </div>
+            </template>
+        </div>
+    </div>
+
+    <!-- Series modal -->
+    <div class="fixed inset-0 z-30 flex items-start justify-center p-4 overflow-y-auto" x-show="series.open" x-cloak @keydown.escape.window="series.open = false">
+        <div class="fixed inset-0 bg-black/60" @click="series.open = false"></div>
+        <div class="relative mt-8 w-full max-w-3xl rounded-2xl border border-slate-700 bg-slate-900 p-5">
+            <div class="flex items-start justify-between gap-4 mb-3">
+                <div class="text-lg font-semibold" x-text="'Динамика: ' + (series.title || '')"></div>
+                <button class="text-slate-400 hover:text-slate-200" @click="series.open = false">Закрыть</button>
+            </div>
+            <p class="text-xs text-slate-400 mb-1" x-show="series.data" x-text="seriesCaption()"></p>
+            <p class="text-[11px] text-slate-500 mb-3" x-show="series.data && seriesSources()" x-text="seriesSources()"></p>
+            <canvas id="seriesChart" height="120" x-show="series.data && (series.data.points || []).length"></canvas>
+            <p x-show="series.loading" class="text-sm text-slate-400 mt-2">Загрузка...</p>
+            <p x-show="series.error" class="text-sm text-rose-300 mt-2" x-text="series.error"></p>
+            <p x-show="series.data && !(series.data.points || []).length" class="text-sm text-slate-400 mt-2">Нет дневных точек для этой книги в снимке.</p>
+        </div>
+    </div>
+</div>
+<script src="/static/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+{
+  "schema_version": 5,
+  "run_id": "run:20261214T031636:fed2fd",
+  "built_at": "2026-12-14T04:39:22",
+  "params": {
+    "days": 365,
+    "min_books": 500,
+    "projects": [
+      "ru.wikipedia.org",
+      "en.wikipedia.org",
+      "ja.wikipedia.org",
+      "es.wikipedia.org",
+      "fr.wikipedia.org",
+      "de.wikipedia.org"
+    ],
+    "max_books": 1500,
+    "top_days": 1,
+    "published_after": "2015-01-01",
+    "max_laureates": 120,
+    "sitelink_languages": [
+      "ru",
+      "en"
+    ],
+    "sitelink_limit": 1200,
+    "new_book_quota_share": 0.2,
+    "ru_book_quota_share": 0.4,
+    "end_date": "2026-12-13"
+  },
+  "summary": {
+    "books": 1500,
+    "books_with_series": 1500,
+    "fact_rows": 2227290,
+    "directions": 750,
+    "sources": 12,
+    "date_min": 20251214,
+    "date_max": 20261213,
+    "zero_view_share": 0.1164
+  },
+  "origin": {
+    "ru_work": 610,
+    "translated": 619,
+    "world_work": 271
+  },
+  "discovery_sources": {
+    "wikidata_recent": 144,
+    "wikidata_literary_ru": 2396,
+    "wikidata_recent_ru": 31,
+    "wikidata_russian_ru": 1099,
+    "wikidata_literary_en": 1243,
+    "wikidata_recent_en": 308,
+    "nobel": 7579,
+    "openlibrary_daily": 100,
+    "openlibrary_weekly": 26,
+    "openlibrary_monthly": 13
+  },
+  "book_discovery_sources": {
+    "wikidata_russian_ru": 524,
+    "wikidata_literary_ru": 641,
+    "nobel": 19,
+    "wikidata_literary_en": 18,
+    "wikidata_recent_ru": 27,
+    "wikidata_recent_en": 271
+  },
+  "sources": [
+    {
+      "source_id": "wikimedia",
+      "status": "degraded",
+      "requests": 6108,
+      "errors": 6,
+      "message": "top de.wikipedia.org 2026-12-13: статус 404"
+    },
+    {
+      "source_id": "wikidata",
+      "status": "ok",
+      "requests": 333,
+      "errors": 0,
+      "message": null
+    },
+    {
+      "source_id": "openlibrary",
+      "status": "ok",
+      "requests": 3,
+      "errors": 0,
+      "message": null
+    },
+    {
+      "source_id": "nobel",
+      "status": "ok",
+      "requests": 1,
+      "errors": 0,
+      "message": null
+    },
+    {
+      "source_id": "rss",
+      "status": "ok",
+      "requests": 1,
+      "errors": 0,
+      "message": null
+    },
+    {
+      "source_id": "ru_lists",
+      "status": "ok",
+      "requests": 5,
+      "errors": 0,
+      "message": null
+    }
+  ],
+  "export_path": "data/littrend_demo.duckdb",
+  "export_path_relative": true
+}

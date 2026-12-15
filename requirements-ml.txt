@@ -1,0 +1,6 @@
+torch>=2.2
+transformers>=4.40
+sentence-transformers>=2.7
+wordcloud>=1.9
+matplotlib>=3.8
+playwright>=1.44

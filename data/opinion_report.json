@@ -1,0 +1,3429 @@
+{
+  "run_id": "opinion:20261214T051130:72537d",
+  "as_of": 20261212,
+  "trend_run_id": "trend:20261214T043942:633ba8",
+  "sentiment_source": "lexicon",
+  "sources": [
+    "fantlab",
+    "labirint",
+    "goodreads"
+  ],
+  "degraded_sources": [],
+  "stats": {
+    "books_targeted": 40,
+    "books_with_reviews": 40,
+    "reviews_stored": 340,
+    "streams": {
+      "new_wave": 10,
+      "second_wave": 13,
+      "rising_early": 1
+    },
+    "degraded_sources": [],
+    "sentiment_source": "lexicon"
+  },
+  "books": [
+    {
+      "book_id": "wd:Q142392843",
+      "stream": "new_wave",
+      "reviews_total": 6,
+      "counts": {
+        "negative": 0,
+        "neutral": 2,
+        "positive": 4
+      },
+      "shares": {
+        "positive": 67,
+        "neutral": 33,
+        "negative": 0
+      },
+      "sentiment_source": "lexicon",
+      "themes_positive": [
+        {
+          "theme": "Финал",
+          "score": 40
+        },
+        {
+          "theme": "Персонажи",
+          "score": 40
+        },
+        {
+          "theme": "Темп",
+          "score": 20
+        }
+      ],
+      "themes_negative": [],
+      "topics": [
+        {
+          "topic_id": 0,
+          "keywords": [
+            "одном",
+            "дыхании"
+          ]
+        },
+        {
+          "topic_id": 1,
+          "keywords": [
+            "одном",
+            "дыхании"
+          ]
+        }
+      ],
+      "theme_summary": "Преобладают положительные оценки · хвалят: Финал, Персонажи.",
+      "sources": [
+        "Fantlab",
+        "Labirint"
+      ],
+      "coverage_note": null
+    },
+    {
+      "book_id": "wd:Q3226328",
+      "stream": "second_wave",
+      "reviews_total": 5,
+      "counts": {
+        "negative": 0,
+        "neutral": 0,
+        "positive": 5
+      },
+      "shares": {
+        "positive": 100,
+        "neutral": 0,
+        "negative": 0
+      },
+      "sentiment_source": "lexicon",
+      "themes_positive": [
+        {
+          "theme": "Романтика и отношения",
+          "score": 50
+        },
+        {
+          "theme": "Мир и сеттинг",
+          "score": 30
+        },
+        {
+          "theme": "Персонажи",
+          "score": 20
+        },
+        {
+          "theme": "Эмоциональность",
+          "score": 20
+        }
+      ],
+      "themes_negative": [],
+      "topics": [
+        {
+          "topic_id": 0,
+          "keywords": [
+            "издание",
+            "иллюстрации",
+            "шрифт",
+            "тургенев",
+            "накануне",
+            "романа"
+          ]
+        },
+        {
+          "topic_id": 1,
+          "keywords": [
+            "тургенев",
+            "накануне",
+            "романа",
+            "издание",
+            "шрифт",
+            "иллюстрации"
+          ]
+        },
+        {
+          "topic_id": 2,
+          "keywords": [
+            "иллюстрации",
+            "шрифт",
+            "тургенев",
+            "романа",
+            "накануне",
+            "издание"
+          ]
+        },
+        {
+          "topic_id": 3,
+          "keywords": [
+            "романа",
+            "шрифт",
+            "иллюстрации",
+            "тургенев",
+            "накануне",
+            "издание"
+          ]
+        },
+        {
+          "topic_id": 4,
+          "keywords": [
+            "шрифт",
+            "иллюстрации",
+            "тургенев",
+            "романа",
+            "накануне",
+            "издание"
+          ]
+        }
+      ],
+      "theme_summary": "Преобладают положительные оценки · хвалят: Романтика и отношения, Мир и сеттинг.",
+      "sources": [
+        "Labirint"
+      ],
+      "coverage_note": null
+    },
+    {
+      "book_id": "wd:Q126390804",
+      "stream": "new_wave",
+      "reviews_total": 6,
+      "counts": {
+        "negative": 1,
+        "neutral": 1,
+        "positive": 4
+      },
+      "shares": {
+        "positive": 67,
+        "neutral": 17,
+        "negative": 16
+      },
+      "sentiment_source": "lexicon",
+      "themes_positive": [
+        {
+          "theme": "Мир и сеттинг",
+          "score": 50
+        },
+        {
+          "theme": "Сюжет",
+          "score": 25
+        },
+        {
+          "theme": "Эмоциональность",
+          "score": 25
+        }
+      ],
+      "themes_negative": [],
+      "topics": [
+        {
+          "topic_id": 0,
+          "keywords": [
+            "отца",
+            "дочь",
+            "отчаянием"
+          ]
+        },
+        {
+          "topic_id": 1,
+          "keywords": [
+            "отчаянием",
+            "отца",
+            "дочь"
+          ]
+        },
+        {
+          "topic_id": 2,
+          "keywords": [
+            "отчаянием",
+            "отца",
+            "дочь"
+          ]
+        }
+      ],
+      "theme_summary": "Преобладают положительные оценки · хвалят: Мир и сеттинг, Сюжет.",
+      "sources": [
+        "Fantlab",
+        "Labirint"
+      ],
+      "coverage_note": null
+    },
+    {
+      "book_id": "wd:Q3208630",
+      "stream": "second_wave",
+      "reviews_total": 5,
+      "counts": {
+        "negative": 0,
+        "neutral": 0,
+        "positive": 5
+      },
+      "shares": {
+        "positive": 100,
+        "neutral": 0,
+        "negative": 0
+      },
+      "sentiment_source": "lexicon",
+      "themes_positive": [
+        {
+          "theme": "Юмор",
+          "score": 40
+        },
+        {
+          "theme": "Сюжет",
+          "score": 20
+        },
+        {
+          "theme": "Персонажи",
+          "score": 20
+        },
+        {
+          "theme": "Стиль и язык",
+          "score": 20
+        }
+      ],
+      "themes_negative": [],
+      "topics": [
+        {
+          "topic_id": 0,
+          "keywords": [
+            "футляре",
+            "рассказов",
+            "взяла",
+            "взять",
+            "чехов",
+            "оказался"
+          ]
+        },
+        {
+          "topic_id": 1,
+          "keywords": [
+            "оказался",
+            "чехов",
+            "футляре",
+            "рассказов",
+            "взять",
+            "взяла"
+          ]
+        },
+        {
+          "topic_id": 2,
+          "keywords": [
+            "чехов",
+            "футляре",
+            "рассказов",
+            "оказался",
+            "взять",
+            "взяла"
+          ]
+        },
+        {
+          "topic_id": 3,
+          "keywords": [
+            "взять",
+            "взяла",
+            "футляре",
+            "чехов",
+            "оказался",
+            "рассказов"
+          ]
+        },
+        {
+          "topic_id": 4,
+          "keywords": [
+            "рассказов",
+            "футляре",
+            "чехов",
+            "оказался",
+            "взять",
+            "взяла"
+          ]
+        }
+      ],
+      "theme_summary": "Преобладают положительные оценки · хвалят: Юмор, Сюжет.",
+      "sources": [
+        "Labirint"
+      ],
+      "coverage_note": null
+    },
+    {
+      "book_id": "wd:Q31506",
+      "stream": "second_wave",
+      "reviews_total": 5,
+      "counts": {
+        "negative": 0,
+        "neutral": 0,
+        "positive": 5
+      },
+      "shares": {
+        "positive": 100,
+        "neutral": 0,
+        "negative": 0
+      },
+      "sentiment_source": "lexicon",
+      "themes_positive": [
+        {
+          "theme": "Стиль и язык",
+          "score": 100
+        }
+      ],
+      "themes_negative": [],
+      "topics": [
+        {
+          "topic_id": 0,
+          "keywords": [
+            "стихи",
+            "мандельштама",
+            "издание"
+          ]
+        },
+        {
+          "topic_id": 1,
+          "keywords": [
+            "издание",
+            "мандельштама",
+            "стихи"
+          ]
+        },
+        {
+          "topic_id": 2,
+          "keywords": [
+            "мандельштама",
+            "издание",
+            "стихи"
+          ]
+        }
+      ],
+      "theme_summary": "Преобладают положительные оценки · хвалят: Стиль и язык.",
+      "sources": [
+        "Labirint"
+      ],
+      "coverage_note": null
+    },
+    {
+      "book_id": "wd:Q2467862",
+      "stream": "second_wave",
+      "reviews_total": 1,
+      "counts": {
+        "negative": 0,
+        "neutral": 1,
+        "positive": 0
+      },
+      "shares": {
+        "positive": 0,
+        "neutral": 100,
+        "negative": 0
+      },
+      "sentiment_source": "lexicon",
+      "themes_positive": [],
+      "themes_negative": [],
+      "topics": [],
+      "theme_summary": "Преобладают положительные оценки.",
+      "sources": [
+        "Labirint"
+      ],
+      "coverage_note": "мало отзывов: 1 < 3"
+    },
+    {
+      "book_id": "wd:Q135084451",
+      "stream": "new_wave",
+      "reviews_total": 9,
+      "counts": {
+        "negative": 0,
+        "neutral": 4,
+        "positive": 5
+      },
+      "shares": {
+        "positive": 56,
+        "neutral": 44,
+        "negative": 0
+      },
+      "sentiment_source": "lexicon",
+      "themes_positive": [
+        {
+          "theme": "Сюжет",
+          "score": 71
+        },
+        {
+          "theme": "Динамика и напряжение",
+          "score": 20
+        },
+        {
+          "theme": "Романтика и отношения",
+          "score": 20
+        }
+      ],
+      "themes_negative": [],
+      "topics": [
+        {
+          "topic_id": 0,
+          "keywords": [
+            "хотя",
+            "фильм",
+            "терминатор",
+            "след",
+            "генерал",
+            "болдизару",
+            "местами",
+            "фсб",
+            "следующей",
+            "фамилию"
+          ]
+        },
+        {
+          "topic_id": 1,
+          "keywords": [
+            "самой",
+            "секунд",
+            "пять",
+            "вперед",
+            "будущее",
+            "стало",
+            "хичкока",
+            "электроника",
+            "фильм",
+            "фантастики"
+          ]
+        },
+        {
+          "topic_id": 2,
+          "keywords": [
+            "шрифт",
+            "сюжет",
+            "правда",
+            "стало",
+            "самой",
+            "фсб",
+            "хичкока",
+            "электроника",
+            "фильм",
+            "финалом"
+          ]
+        },
+        {
+          "topic_id": 3,
+          "keywords": [
+            "века",
+            "стало",
+            "фантастики",
+            "самой",
+            "хичкока",
+            "фсб",
+            "целом",
+            "электроника",
+            "фильм",
+            "финалом"
+          ]
+        },
+        {
+          "topic_id": 4,
+          "keywords": [
+            "должно",
+            "хотя",
+            "терминатор",
+            "фильм",
+            "болдизару",
+            "генерал",
+            "местами",
+            "след",
+            "следующей",
+            "фамилию"
+          ]
+        }
+      ],
+      "theme_summary": "Преобладают положительные оценки · хвалят: Сюжет, Динамика и напряжение.",
+      "sources": [
+        "Fantlab",
+        "Labirint"
+      ],
+      "coverage_note": null
+    },
+    {
+      "book_id": "wd:Q3224080",
+      "stream": "second_wave",
+      "reviews_total": 4,
+      "counts": {
+        "negative": 0,
+        "neutral": 0,
+        "positive": 4
+      },
+      "shares": {
+        "positive": 100,
+        "neutral": 0,
+        "negative": 0
+      },
+      "sentiment_source": "lexicon",
+      "themes_positive": [
+        {
+          "theme": "Романтика и отношения",
+          "score": 40
+        },
+        {
+          "theme": "Эмоциональность",
+          "score": 20
+        },
+        {
+          "theme": "Стиль и язык",
+          "score": 20
+        },
+        {
+          "theme": "Сюжет",
+          "score": 20
+        },
+        {
+          "theme": "Персонажи",
+          "score": 20
+        }
+      ],
+      "themes_negative": [],
+      "topics": [
+        {
+          "topic_id": 0,
+          "keywords": [
+            "отцы",
+            "поэтому",
+            "дети",
+            "тургенева",
+            "базаров",
+            "хорошее"
+          ]
+        },
+        {
+          "topic_id": 1,
+          "keywords": [
+            "тургенева",
+            "хорошее",
+            "базаров",
+            "поэтому",
+            "отцы",
+            "дети"
+          ]
+        },
+        {
+          "topic_id": 2,
+          "keywords": [
+            "хорошее",
+            "поэтому",
+            "дети",
+            "отцы",
+            "базаров",
+            "тургенева"
+          ]
+        },
+        {
+          "topic_id": 3,
+          "keywords": [
+            "хорошее",
+            "тургенева",
+            "поэтому",
+            "отцы",
+            "дети",
+            "базаров"
+          ]
+        }
+      ],
+      "theme_summary": "Преобладают положительные оценки · хвалят: Романтика и отношения, Эмоциональность.",
+      "sources": [
+        "Labirint"
+      ],
+      "coverage_note": null
+    },
+    {
+      "book_id": "wd:Q862536",
+      "stream": "second_wave",
+      "reviews_total": 2,
+      "counts": {
+        "negative": 0,
+        "neutral": 0,
+        "positive": 2
+      },
+      "shares": {
+        "positive": 100,
+        "neutral": 0,
+        "negative": 0
+      },
+      "sentiment_source": "lexicon",
+      "themes_positive": [],
+      "themes_negative": [],
+      "topics": [
+        {
+          "topic_id": 0,
+          "keywords": [
+            "формат",
+            "стрекоза"
+          ]
+        },
+        {
+          "topic_id": 1,
+          "keywords": [
+            "формат",
+            "стрекоза"
+          ]
+        }
+      ],
+      "theme_summary": "Преобладают положительные оценки.",
+      "sources": [
+        "Labirint"
+      ],
+      "coverage_note": "мало отзывов: 2 < 3"
+    },
+    {
+      "book_id": "wd:Q4184743",
+      "stream": "second_wave",
+      "reviews_total": 5,
+      "counts": {
+        "negative": 0,
+        "neutral": 0,
+        "positive": 5
+      },
+      "shares": {
+        "positive": 100,
+        "neutral": 0,
+        "negative": 0
+      },
+      "sentiment_source": "lexicon",
+      "themes_positive": [
+        {
+          "theme": "Мир и сеттинг",
+          "score": 50
+        },
+        {
+          "theme": "Стиль и язык",
+          "score": 50
+        }
+      ],
+      "themes_negative": [],
+      "topics": [
+        {
+          "topic_id": 0,
+          "keywords": [
+            "ярмарку",
+            "сорочинскую",
+            "иллюстрации",
+            "издание",
+            "потрясающие",
+            "повесть",
+            "гоголя"
+          ]
+        },
+        {
+          "topic_id": 1,
+          "keywords": [
+            "повесть",
+            "гоголя",
+            "издание",
+            "ярмарку",
+            "сорочинскую",
+            "потрясающие",
+            "иллюстрации"
+          ]
+        },
+        {
+          "topic_id": 2,
+          "keywords": [
+            "иллюстрации",
+            "потрясающие",
+            "ярмарку",
+            "сорочинскую",
+            "повесть",
+            "издание",
+            "гоголя"
+          ]
+        },
+        {
+          "topic_id": 3,
+          "keywords": [
+            "издание",
+            "потрясающие",
+            "ярмарку",
+            "сорочинскую",
+            "повесть",
+            "иллюстрации",
+            "гоголя"
+          ]
+        },
+        {
+          "topic_id": 4,
+          "keywords": [
+            "потрясающие",
+            "иллюстрации",
+            "ярмарку",
+            "сорочинскую",
+            "повесть",
+            "издание",
+            "гоголя"
+          ]
+        }
+      ],
+      "theme_summary": "Преобладают положительные оценки · хвалят: Мир и сеттинг, Стиль и язык.",
+      "sources": [
+        "Labirint"
+      ],
+      "coverage_note": null
+    },
+    {
+      "book_id": "wd:Q3226084",
+      "stream": "second_wave",
+      "reviews_total": 5,
+      "counts": {
+        "negative": 0,
+        "neutral": 0,
+        "positive": 5
+      },
+      "shares": {
+        "positive": 100,
+        "neutral": 0,
+        "negative": 0
+      },
+      "sentiment_source": "lexicon",
+      "themes_positive": [
+        {
+          "theme": "Романтика и отношения",
+          "score": 50
+        },
+        {
+          "theme": "Мир и сеттинг",
+          "score": 30
+        },
+        {
+          "theme": "Персонажи",
+          "score": 20
+        },
+        {
+          "theme": "Эмоциональность",
+          "score": 20
+        }
+      ],
+      "themes_negative": [],
+      "topics": [
+        {
+          "topic_id": 0,
+          "keywords": [
+            "издание",
+            "иллюстрации",
+            "шрифт",
+            "тургенев",
+            "накануне",
+            "романа"
+          ]
+        },
+        {
+          "topic_id": 1,
+          "keywords": [
+            "тургенев",
+            "накануне",
+            "романа",
+            "издание",
+            "шрифт",
+            "иллюстрации"
+          ]
+        },
+        {
+          "topic_id": 2,
+          "keywords": [
+            "иллюстрации",
+            "шрифт",
+            "тургенев",
+            "романа",
+            "накануне",
+            "издание"
+          ]
+        },
+        {
+          "topic_id": 3,
+          "keywords": [
+            "романа",
+            "шрифт",
+            "иллюстрации",
+            "тургенев",
+            "накануне",
+            "издание"
+          ]
+        },
+        {
+          "topic_id": 4,
+          "keywords": [
+            "шрифт",
+            "иллюстрации",
+            "тургенев",
+            "романа",
+            "накануне",
+            "издание"
+          ]
+        }
+      ],
+      "theme_summary": "Преобладают положительные оценки · хвалят: Романтика и отношения, Мир и сеттинг.",
+      "sources": [
+        "Labirint"
+      ],
+      "coverage_note": null
+    },
+    {
+      "book_id": "wd:Q140680470",
+      "stream": "new_wave",
+      "reviews_total": 5,
+      "counts": {
+        "negative": 1,
+        "neutral": 0,
+        "positive": 4
+      },
+      "shares": {
+        "positive": 80,
+        "neutral": 0,
+        "negative": 20
+      },
+      "sentiment_source": "lexicon",
+      "themes_positive": [
+        {
+          "theme": "Персонажи",
+          "score": 33
+        },
+        {
+          "theme": "Сюжет",
+          "score": 26
+        },
+        {
+          "theme": "Юмор",
+          "score": 20
+        },
+        {
+          "theme": "Романтика и отношения",
+          "score": 20
+        },
+        {
+          "theme": "Атмосфера",
+          "score": 20
+        }
+      ],
+      "themes_negative": [
+        {
+          "theme": "Романтика и отношения",
+          "score": 100
+        }
+      ],
+      "topics": [
+        {
+          "topic_id": 0,
+          "keywords": [
+            "отдохнуть",
+            "автора",
+            "лучшее",
+            "лекарство",
+            "любви",
+            "истории",
+            "прочитать",
+            "персонажи",
+            "елена"
+          ]
+        },
+        {
+          "topic_id": 1,
+          "keywords": [
+            "персонажи",
+            "прочитать",
+            "отдохнуть",
+            "любви",
+            "лучшее",
+            "лекарство",
+            "истории",
+            "елена",
+            "автора"
+          ]
+        },
+        {
+          "topic_id": 2,
+          "keywords": [
+            "елена",
+            "любви",
+            "истории",
+            "прочитать",
+            "персонажи",
+            "лучшее",
+            "отдохнуть",
+            "лекарство",
+            "автора"
+          ]
+        },
+        {
+          "topic_id": 3,
+          "keywords": [
+            "истории",
+            "персонажи",
+            "любви",
+            "прочитать",
+            "отдохнуть",
+            "лучшее",
+            "лекарство",
+            "елена",
+            "автора"
+          ]
+        },
+        {
+          "topic_id": 4,
+          "keywords": [
+            "прочитать",
+            "истории",
+            "елена",
+            "отдохнуть",
+            "лучшее",
+            "лекарство",
+            "автора",
+            "любви",
+            "персонажи"
+          ]
+        }
+      ],
+      "theme_summary": "Преобладают положительные оценки · хвалят: Персонажи, Сюжет · критикуют: Романтика и отношения.",
+      "sources": [
+        "Labirint"
+      ],
+      "coverage_note": null
+    },
+    {
+      "book_id": "wd:Q4406924",
+      "stream": "second_wave",
+      "reviews_total": 2,
+      "counts": {
+        "negative": 0,
+        "neutral": 0,
+        "positive": 2
+      },
+      "shares": {
+        "positive": 100,
+        "neutral": 0,
+        "negative": 0
+      },
+      "sentiment_source": "lexicon",
+      "themes_positive": [
+        {
+          "theme": "Эмоциональность",
+          "score": 33
+        },
+        {
+          "theme": "Юмор",
+          "score": 33
+        },
+        {
+          "theme": "Атмосфера",
+          "score": 33
+        }
+      ],
+      "themes_negative": [],
+      "topics": [],
+      "theme_summary": "Преобладают положительные оценки · хвалят: Эмоциональность, Юмор.",
+      "sources": [
+        "Labirint"
+      ],
+      "coverage_note": "мало отзывов: 2 < 3"
+    },
+    {
+      "book_id": "wd:Q4309183",
+      "stream": "second_wave",
+      "reviews_total": 1,
+      "counts": {
+        "negative": 0,
+        "neutral": 1,
+        "positive": 0
+      },
+      "shares": {
+        "positive": 0,
+        "neutral": 100,
+        "negative": 0
+      },
+      "sentiment_source": "lexicon",
+      "themes_positive": [],
+      "themes_negative": [],
+      "topics": [],
+      "theme_summary": "Преобладают положительные оценки.",
+      "sources": [
+        "Labirint"
+      ],
+      "coverage_note": "мало отзывов: 1 < 3"
+    },
+    {
+      "book_id": "wd:Q191380",
+      "stream": "second_wave",
+      "reviews_total": 36,
+      "counts": {
+        "negative": 6,
+        "neutral": 12,
+        "positive": 18
+      },
+      "shares": {
+        "positive": 50,
+        "neutral": 33,
+        "negative": 17
+      },
+      "sentiment_source": "lexicon",
+      "themes_positive": [
+        {
+          "theme": "Романтика и отношения",
+          "score": 35
+        },
+        {
+          "theme": "Эмоциональность",
+          "score": 24
+        },
+        {
+          "theme": "Персонажи",
+          "score": 20
+        },
+        {
+          "theme": "Атмосфера",
+          "score": 20
+        },
+        {
+          "theme": "Сюжет",
+          "score": 20
+        }
+      ],
+      "themes_negative": [
+        {
+          "theme": "Романтика и отношения",
+          "score": 52
+        },
+        {
+          "theme": "Персонажи",
+          "score": 20
+        },
+        {
+          "theme": "Стиль и язык",
+          "score": 20
+        },
+        {
+          "theme": "Мир и сеттинг",
+          "score": 20
+        },
+        {
+          "theme": "Сюжет",
+          "score": 20
+        }
+      ],
+      "topics": [
+        {
+          "topic_id": 0,
+          "keywords": [
+            "гюго",
+            "фролло",
+            "квазимодо",
+            "гренгуар",
+            "де",
+            "эсмеральда",
+            "парижской",
+            "богоматери",
+            "классика",
+            "соборе"
+          ]
+        },
+        {
+          "topic_id": 1,
+          "keywords": [
+            "конец",
+            "спб",
+            "париж",
+            "прочесть",
+            "времени",
+            "люди",
+            "сердце",
+            "зодчество",
+            "второй",
+            "такого"
+          ]
+        },
+        {
+          "topic_id": 2,
+          "keywords": [
+            "читала",
+            "пробегать",
+            "выдержав",
+            "стала",
+            "интеллигентным",
+            "затянутые",
+            "диагонали",
+            "сколь",
+            "начитанным",
+            "слог"
+          ]
+        },
+        {
+          "topic_id": 3,
+          "keywords": [
+            "чувство",
+            "реакции",
+            "страсть",
+            "такие",
+            "чувств",
+            "диалоги",
+            "мало",
+            "любви",
+            "думать",
+            "уверена"
+          ]
+        },
+        {
+          "topic_id": 4,
+          "keywords": [
+            "контраст",
+            "автора",
+            "бальзак",
+            "стоит",
+            "гюго",
+            "иначе",
+            "никаких",
+            "многим",
+            "количество",
+            "хотел"
+          ]
+        }
+      ],
+      "theme_summary": "Преобладают положительные оценки · хвалят: Романтика и отношения, Эмоциональность · критикуют: Романтика и отношения, Персонажи.",
+      "sources": [
+        "Fantlab",
+        "Labirint"
+      ],
+      "coverage_note": null
+    },
+    {
+      "book_id": "wd:Q2379240",
+      "stream": "second_wave",
+      "reviews_total": 5,
+      "counts": {
+        "negative": 0,
+        "neutral": 0,
+        "positive": 5
+      },
+      "shares": {
+        "positive": 100,
+        "neutral": 0,
+        "negative": 0
+      },
+      "sentiment_source": "lexicon",
+      "themes_positive": [
+        {
+          "theme": "Романтика и отношения",
+          "score": 100
+        }
+      ],
+      "themes_negative": [],
+      "topics": [
+        {
+          "topic_id": 0,
+          "keywords": [
+            "шрифт",
+            "книге"
+          ]
+        },
+        {
+          "topic_id": 1,
+          "keywords": [
+            "книге",
+            "шрифт"
+          ]
+        }
+      ],
+      "theme_summary": "Преобладают положительные оценки · хвалят: Романтика и отношения.",
+      "sources": [
+        "Labirint"
+      ],
+      "coverage_note": null
+    },
+    {
+      "book_id": "wd:Q137557468",
+      "stream": "new_wave",
+      "reviews_total": 5,
+      "counts": {
+        "negative": 0,
+        "neutral": 1,
+        "positive": 4
+      },
+      "shares": {
+        "positive": 80,
+        "neutral": 20,
+        "negative": 0
+      },
+      "sentiment_source": "lexicon",
+      "themes_positive": [
+        {
+          "theme": "Мир и сеттинг",
+          "score": 50
+        },
+        {
+          "theme": "Персонажи",
+          "score": 20
+        },
+        {
+          "theme": "Атмосфера",
+          "score": 20
+        },
+        {
+          "theme": "Стиль и язык",
+          "score": 20
+        }
+      ],
+      "themes_negative": [],
+      "topics": [
+        {
+          "topic_id": 0,
+          "keywords": [
+            "экспансионизм",
+            "человеческий",
+            "соединяемость",
+            "рост",
+            "взрывной",
+            "массовая",
+            "глубокая",
+            "интеллекта",
+            "автоматизация",
+            "технологические"
+          ]
+        },
+        {
+          "topic_id": 1,
+          "keywords": [
+            "жизнь",
+            "повлияют",
+            "экспансионизм",
+            "человеческий",
+            "соединяемость",
+            "технологические",
+            "рост",
+            "сила",
+            "пять",
+            "наш"
+          ]
+        },
+        {
+          "topic_id": 2,
+          "keywords": [
+            "сила",
+            "экспансионизм",
+            "соединяемость",
+            "человеческий",
+            "взрывной",
+            "рост",
+            "массовая",
+            "интеллекта",
+            "глубокая",
+            "автоматизация"
+          ]
+        },
+        {
+          "topic_id": 3,
+          "keywords": [
+            "повлияют",
+            "технологические",
+            "наш",
+            "сила",
+            "будущее",
+            "биоконвергенция",
+            "мир",
+            "экспансионизм",
+            "соединяемость",
+            "человеческий"
+          ]
+        },
+        {
+          "topic_id": 4,
+          "keywords": [
+            "пять",
+            "изменения",
+            "сил",
+            "повлияют",
+            "будущее",
+            "технологические",
+            "человеческий",
+            "экспансионизм",
+            "соединяемость",
+            "наш"
+          ]
+        }
+      ],
+      "theme_summary": "Преобладают положительные оценки · хвалят: Мир и сеттинг, Персонажи.",
+      "sources": [
+        "Labirint"
+      ],
+      "coverage_note": null
+    },
+    {
+      "book_id": "wd:Q136089113",
+      "stream": "rising_early",
+      "reviews_total": 5,
+      "counts": {
+        "negative": 0,
+        "neutral": 0,
+        "positive": 5
+      },
+      "shares": {
+        "positive": 100,
+        "neutral": 0,
+        "negative": 0
+      },
+      "sentiment_source": "lexicon",
+      "themes_positive": [
+        {
+          "theme": "Юмор",
+          "score": 66
+        },
+        {
+          "theme": "Сюжет",
+          "score": 33
+        }
+      ],
+      "themes_negative": [],
+      "topics": [
+        {
+          "topic_id": 0,
+          "keywords": [
+            "тайны",
+            "расы",
+            "проклятой",
+            "прекрасной",
+            "принцессы",
+            "портрет",
+            "вера",
+            "дурачок",
+            "женись",
+            "заключительная"
+          ]
+        },
+        {
+          "topic_id": 1,
+          "keywords": [
+            "вера",
+            "третья",
+            "заключительная",
+            "расы",
+            "тайны",
+            "проклятой",
+            "принцессы",
+            "портрет",
+            "прекрасной",
+            "женись"
+          ]
+        },
+        {
+          "topic_id": 2,
+          "keywords": [
+            "третья",
+            "женись",
+            "дурачок",
+            "заключительная",
+            "тайны",
+            "расы",
+            "проклятой",
+            "портрет",
+            "прекрасной",
+            "принцессы"
+          ]
+        },
+        {
+          "topic_id": 3,
+          "keywords": [
+            "тайны",
+            "расы",
+            "проклятой",
+            "прекрасной",
+            "принцессы",
+            "портрет",
+            "женись",
+            "дурачок",
+            "третья",
+            "заключительная"
+          ]
+        },
+        {
+          "topic_id": 4,
+          "keywords": [
+            "третья",
+            "тайны",
+            "расы",
+            "проклятой",
+            "принцессы",
+            "прекрасной",
+            "портрет",
+            "заключительная",
+            "женись",
+            "дурачок"
+          ]
+        }
+      ],
+      "theme_summary": "Преобладают положительные оценки · хвалят: Юмор, Сюжет.",
+      "sources": [
+        "Labirint"
+      ],
+      "coverage_note": null
+    },
+    {
+      "book_id": "wd:Q136470887",
+      "stream": "new_wave",
+      "reviews_total": 5,
+      "counts": {
+        "negative": 0,
+        "neutral": 0,
+        "positive": 5
+      },
+      "shares": {
+        "positive": 100,
+        "neutral": 0,
+        "negative": 0
+      },
+      "sentiment_source": "lexicon",
+      "themes_positive": [
+        {
+          "theme": "Сюжет",
+          "score": 25
+        },
+        {
+          "theme": "Финал",
+          "score": 25
+        },
+        {
+          "theme": "Персонажи",
+          "score": 25
+        },
+        {
+          "theme": "Атмосфера",
+          "score": 25
+        }
+      ],
+      "themes_negative": [],
+      "topics": [
+        {
+          "topic_id": 0,
+          "keywords": [
+            "жизни",
+            "историй",
+            "книге",
+            "книгу",
+            "разных"
+          ]
+        },
+        {
+          "topic_id": 1,
+          "keywords": [
+            "книге",
+            "разных",
+            "книгу",
+            "историй",
+            "жизни"
+          ]
+        },
+        {
+          "topic_id": 2,
+          "keywords": [
+            "книгу",
+            "разных",
+            "историй",
+            "жизни",
+            "книге"
+          ]
+        },
+        {
+          "topic_id": 3,
+          "keywords": [
+            "разных",
+            "книгу",
+            "книге",
+            "историй",
+            "жизни"
+          ]
+        },
+        {
+          "topic_id": 4,
+          "keywords": [
+            "разных",
+            "книгу",
+            "книге",
+            "историй",
+            "жизни"
+          ]
+        }
+      ],
+      "theme_summary": "Преобладают положительные оценки · хвалят: Сюжет, Финал.",
+      "sources": [
+        "Labirint"
+      ],
+      "coverage_note": null
+    },
+    {
+      "book_id": "wd:Q2418554",
+      "stream": "second_wave",
+      "reviews_total": 5,
+      "counts": {
+        "negative": 0,
+        "neutral": 0,
+        "positive": 5
+      },
+      "shares": {
+        "positive": 100,
+        "neutral": 0,
+        "negative": 0
+      },
+      "sentiment_source": "lexicon",
+      "themes_positive": [],
+      "themes_negative": [],
+      "topics": [
+        {
+          "topic_id": 0,
+          "keywords": [
+            "шрифт",
+            "размер",
+            "обложка",
+            "мелкий",
+            "сильно",
+            "собой",
+            "см",
+            "развалится",
+            "карманного"
+          ]
+        },
+        {
+          "topic_id": 1,
+          "keywords": [
+            "собой",
+            "развалится",
+            "см",
+            "шрифт",
+            "размер",
+            "мелкий",
+            "обложка",
+            "сильно",
+            "карманного"
+          ]
+        },
+        {
+          "topic_id": 2,
+          "keywords": [
+            "сильно",
+            "карманного",
+            "собой",
+            "шрифт",
+            "см",
+            "размер",
+            "развалится",
+            "обложка",
+            "мелкий"
+          ]
+        },
+        {
+          "topic_id": 3,
+          "keywords": [
+            "карманного",
+            "развалится",
+            "см",
+            "шрифт",
+            "размер",
+            "обложка",
+            "мелкий",
+            "сильно",
+            "собой"
+          ]
+        },
+        {
+          "topic_id": 4,
+          "keywords": [
+            "шрифт",
+            "собой",
+            "см",
+            "сильно",
+            "размер",
+            "развалится",
+            "обложка",
+            "мелкий",
+            "карманного"
+          ]
+        }
+      ],
+      "theme_summary": "Преобладают положительные оценки.",
+      "sources": [
+        "Labirint"
+      ],
+      "coverage_note": null
+    },
+    {
+      "book_id": "wd:Q125176536",
+      "stream": "new_wave",
+      "reviews_total": 5,
+      "counts": {
+        "negative": 0,
+        "neutral": 1,
+        "positive": 4
+      },
+      "shares": {
+        "positive": 80,
+        "neutral": 20,
+        "negative": 0
+      },
+      "sentiment_source": "lexicon",
+      "themes_positive": [
+        {
+          "theme": "Мир и сеттинг",
+          "score": 57
+        },
+        {
+          "theme": "Сюжет",
+          "score": 20
+        },
+        {
+          "theme": "Финал",
+          "score": 20
+        },
+        {
+          "theme": "Оригинальность",
+          "score": 20
+        }
+      ],
+      "themes_negative": [],
+      "topics": [
+        {
+          "topic_id": 0,
+          "keywords": [
+            "несколько",
+            "страниц"
+          ]
+        },
+        {
+          "topic_id": 1,
+          "keywords": [
+            "страниц",
+            "несколько"
+          ]
+        }
+      ],
+      "theme_summary": "Преобладают положительные оценки · хвалят: Мир и сеттинг, Сюжет.",
+      "sources": [
+        "Fantlab",
+        "Labirint"
+      ],
+      "coverage_note": null
+    },
+    {
+      "book_id": "wd:Q131401911",
+      "stream": "new_wave",
+      "reviews_total": 1,
+      "counts": {
+        "negative": 0,
+        "neutral": 0,
+        "positive": 1
+      },
+      "shares": {
+        "positive": 100,
+        "neutral": 0,
+        "negative": 0
+      },
+      "sentiment_source": "lexicon",
+      "themes_positive": [],
+      "themes_negative": [],
+      "topics": [],
+      "theme_summary": "Преобладают положительные оценки.",
+      "sources": [
+        "Labirint"
+      ],
+      "coverage_note": "мало отзывов: 1 < 3"
+    },
+    {
+      "book_id": "wd:Q139714377",
+      "stream": "new_wave",
+      "reviews_total": 6,
+      "counts": {
+        "negative": 0,
+        "neutral": 1,
+        "positive": 5
+      },
+      "shares": {
+        "positive": 83,
+        "neutral": 17,
+        "negative": 0
+      },
+      "sentiment_source": "lexicon",
+      "themes_positive": [
+        {
+          "theme": "Стиль и язык",
+          "score": 50
+        },
+        {
+          "theme": "Мир и сеттинг",
+          "score": 33
+        },
+        {
+          "theme": "Сюжет",
+          "score": 20
+        }
+      ],
+      "themes_negative": [],
+      "topics": [
+        {
+          "topic_id": 0,
+          "keywords": [
+            "ии",
+            "интеллекта",
+            "искусственного",
+            "книге",
+            "касательно",
+            "объяснение",
+            "этому"
+          ]
+        },
+        {
+          "topic_id": 1,
+          "keywords": [
+            "касательно",
+            "книге",
+            "ии",
+            "объяснение",
+            "этому",
+            "искусственного",
+            "интеллекта"
+          ]
+        },
+        {
+          "topic_id": 2,
+          "keywords": [
+            "этому",
+            "объяснение",
+            "книге",
+            "ии",
+            "касательно",
+            "искусственного",
+            "интеллекта"
+          ]
+        },
+        {
+          "topic_id": 3,
+          "keywords": [
+            "искусственного",
+            "интеллекта",
+            "этому",
+            "объяснение",
+            "книге",
+            "касательно",
+            "ии"
+          ]
+        },
+        {
+          "topic_id": 4,
+          "keywords": [
+            "этому",
+            "объяснение",
+            "книге",
+            "касательно",
+            "искусственного",
+            "интеллекта",
+            "ии"
+          ]
+        }
+      ],
+      "theme_summary": "Преобладают положительные оценки · хвалят: Стиль и язык, Мир и сеттинг.",
+      "sources": [
+        "Fantlab",
+        "Labirint"
+      ],
+      "coverage_note": null
+    },
+    {
+      "book_id": "wd:Q133222443",
+      "stream": "new_wave",
+      "reviews_total": 12,
+      "counts": {
+        "negative": 2,
+        "neutral": 2,
+        "positive": 8
+      },
+      "shares": {
+        "positive": 67,
+        "neutral": 17,
+        "negative": 16
+      },
+      "sentiment_source": "lexicon",
+      "themes_positive": [
+        {
+          "theme": "Стиль и язык",
+          "score": 27
+        },
+        {
+          "theme": "Сюжет",
+          "score": 26
+        },
+        {
+          "theme": "Романтика и отношения",
+          "score": 20
+        },
+        {
+          "theme": "Эмоциональность",
+          "score": 20
+        },
+        {
+          "theme": "Персонажи",
+          "score": 20
+        }
+      ],
+      "themes_negative": [
+        {
+          "theme": "Сюжет",
+          "score": 25
+        },
+        {
+          "theme": "Эмоциональность",
+          "score": 20
+        },
+        {
+          "theme": "Персонажи",
+          "score": 20
+        },
+        {
+          "theme": "Атмосфера",
+          "score": 20
+        },
+        {
+          "theme": "Мир и сеттинг",
+          "score": 20
+        }
+      ],
+      "topics": [
+        {
+          "topic_id": 0,
+          "keywords": [
+            "афинян",
+            "время",
+            "древних",
+            "написанная",
+            "афин",
+            "пьесы",
+            "сиракузах",
+            "истории",
+            "еврипида",
+            "плену"
+          ]
+        },
+        {
+          "topic_id": 1,
+          "keywords": [
+            "однако",
+            "языке",
+            "велика",
+            "великий",
+            "рассказ",
+            "эффект",
+            "сделаете",
+            "сама",
+            "декорациями",
+            "героями"
+          ]
+        },
+        {
+          "topic_id": 2,
+          "keywords": [
+            "войн",
+            "фоне",
+            "судя",
+            "целом",
+            "случае",
+            "любви",
+            "впечатления",
+            "впечатлениям",
+            "всему",
+            "вызывал"
+          ]
+        },
+        {
+          "topic_id": 3,
+          "keywords": [
+            "такое",
+            "языком",
+            "писал",
+            "лет",
+            "впечатление",
+            "юмором",
+            "эффект",
+            "эры",
+            "эмоций",
+            "эмоции"
+          ]
+        },
+        {
+          "topic_id": 4,
+          "keywords": [
+            "сюжет",
+            "впечатление",
+            "лет",
+            "сиракузах",
+            "древних",
+            "написанная",
+            "афин",
+            "пьесы",
+            "время",
+            "истории"
+          ]
+        }
+      ],
+      "theme_summary": "Преобладают положительные оценки · хвалят: Стиль и язык, Сюжет · критикуют: Сюжет, Эмоциональность.",
+      "sources": [
+        "Fantlab",
+        "Labirint"
+      ],
+      "coverage_note": null
+    },
+    {
+      "book_id": "wd:Q1325403",
+      "stream": null,
+      "reviews_total": 13,
+      "counts": {
+        "negative": 0,
+        "neutral": 3,
+        "positive": 10
+      },
+      "shares": {
+        "positive": 77,
+        "neutral": 23,
+        "negative": 0
+      },
+      "sentiment_source": "lexicon",
+      "themes_positive": [
+        {
+          "theme": "Романтика и отношения",
+          "score": 70
+        },
+        {
+          "theme": "Персонажи",
+          "score": 20
+        },
+        {
+          "theme": "Эмоциональность",
+          "score": 20
+        },
+        {
+          "theme": "Мир и сеттинг",
+          "score": 20
+        },
+        {
+          "theme": "Стиль и язык",
+          "score": 20
+        }
+      ],
+      "themes_negative": [],
+      "topics": [
+        {
+          "topic_id": 0,
+          "keywords": [
+            "гессе",
+            "отношений",
+            "вкус",
+            "удается",
+            "яркие",
+            "загубленной",
+            "называется",
+            "мальчик",
+            "маленький",
+            "героев"
+          ]
+        },
+        {
+          "topic_id": 1,
+          "keywords": [
+            "рейха",
+            "откуда",
+            "третьего",
+            "таким",
+            "правда",
+            "воздействием",
+            "появилось",
+            "сгубил",
+            "появилась",
+            "повел"
+          ]
+        },
+        {
+          "topic_id": 2,
+          "keywords": [
+            "сборник",
+            "новелл",
+            "прочтению",
+            "гессе",
+            "интересно",
+            "времени",
+            "гения",
+            "юношеская",
+            "штрихами",
+            "школу"
+          ]
+        },
+        {
+          "topic_id": 3,
+          "keywords": [
+            "семинарии",
+            "ганса",
+            "времени",
+            "гения",
+            "прочтению",
+            "жизнь",
+            "учителя",
+            "процесса",
+            "жизни",
+            "гессе"
+          ]
+        },
+        {
+          "topic_id": 4,
+          "keywords": [
+            "интересно",
+            "никак",
+            "сборник",
+            "новелл",
+            "гессе",
+            "жизнь",
+            "учителя",
+            "школу",
+            "удачные",
+            "выросшая"
+          ]
+        }
+      ],
+      "theme_summary": "Преобладают положительные оценки · хвалят: Романтика и отношения, Персонажи.",
+      "sources": [
+        "Fantlab",
+        "Labirint"
+      ],
+      "coverage_note": null
+    },
+    {
+      "book_id": "wd:Q13368904",
+      "stream": null,
+      "reviews_total": 1,
+      "counts": {
+        "negative": 0,
+        "neutral": 0,
+        "positive": 1
+      },
+      "shares": {
+        "positive": 100,
+        "neutral": 0,
+        "negative": 0
+      },
+      "sentiment_source": "lexicon",
+      "themes_positive": [
+        {
+          "theme": "Стиль и язык",
+          "score": 88
+        },
+        {
+          "theme": "Романтика и отношения",
+          "score": 20
+        }
+      ],
+      "themes_negative": [],
+      "topics": [],
+      "theme_summary": "Преобладают положительные оценки · хвалят: Стиль и язык, Романтика и отношения.",
+      "sources": [
+        "Labirint"
+      ],
+      "coverage_note": "мало отзывов: 1 < 3"
+    },
+    {
+      "book_id": "wd:Q1544119",
+      "stream": null,
+      "reviews_total": 18,
+      "counts": {
+        "negative": 0,
+        "neutral": 11,
+        "positive": 7
+      },
+      "shares": {
+        "positive": 39,
+        "neutral": 61,
+        "negative": 0
+      },
+      "sentiment_source": "lexicon",
+      "themes_positive": [
+        {
+          "theme": "Романтика и отношения",
+          "score": 24
+        },
+        {
+          "theme": "Мир и сеттинг",
+          "score": 20
+        },
+        {
+          "theme": "Атмосфера",
+          "score": 20
+        },
+        {
+          "theme": "Персонажи",
+          "score": 20
+        },
+        {
+          "theme": "Эмоциональность",
+          "score": 20
+        }
+      ],
+      "themes_negative": [],
+      "topics": [
+        {
+          "topic_id": 0,
+          "keywords": [
+            "причем",
+            "фолкнер",
+            "историю",
+            "поток",
+            "дети",
+            "немного",
+            "сил",
+            "персонажей",
+            "пришлось",
+            "стараемся"
+          ]
+        },
+        {
+          "topic_id": 1,
+          "keywords": [
+            "адди",
+            "хотя",
+            "жизни",
+            "одного",
+            "любила",
+            "снова",
+            "смерть",
+            "сначала",
+            "своего",
+            "свое"
+          ]
+        },
+        {
+          "topic_id": 2,
+          "keywords": [
+            "коэн",
+            "братьев",
+            "фолкнера",
+            "взгляд",
+            "самая",
+            "свежевыструганные",
+            "выбирая",
+            "выглядят",
+            "принадлежности",
+            "списаны"
+          ]
+        },
+        {
+          "topic_id": 3,
+          "keywords": [
+            "фолкнер",
+            "сердца",
+            "дарл",
+            "мире",
+            "дело",
+            "кому",
+            "текст",
+            "людей",
+            "встречаются",
+            "намеренно"
+          ]
+        },
+        {
+          "topic_id": 4,
+          "keywords": [
+            "груз",
+            "романе",
+            "смерти",
+            "прием",
+            "происходит",
+            "порою",
+            "психики",
+            "трудно",
+            "монологов",
+            "мыслей"
+          ]
+        }
+      ],
+      "theme_summary": "Преобладают положительные оценки · хвалят: Романтика и отношения, Мир и сеттинг.",
+      "sources": [
+        "Fantlab",
+        "Labirint"
+      ],
+      "coverage_note": null
+    },
+    {
+      "book_id": "wd:Q18449383",
+      "stream": null,
+      "reviews_total": 5,
+      "counts": {
+        "negative": 0,
+        "neutral": 0,
+        "positive": 5
+      },
+      "shares": {
+        "positive": 100,
+        "neutral": 0,
+        "negative": 0
+      },
+      "sentiment_source": "lexicon",
+      "themes_positive": [
+        {
+          "theme": "Мир и сеттинг",
+          "score": 66
+        },
+        {
+          "theme": "Эмоциональность",
+          "score": 33
+        }
+      ],
+      "themes_negative": [],
+      "topics": [
+        {
+          "topic_id": 0,
+          "keywords": [
+            "книгу",
+            "алексиевич",
+            "жизнь",
+            "людей",
+            "истории"
+          ]
+        },
+        {
+          "topic_id": 1,
+          "keywords": [
+            "истории",
+            "алексиевич",
+            "людей",
+            "книгу",
+            "жизнь"
+          ]
+        },
+        {
+          "topic_id": 2,
+          "keywords": [
+            "жизнь",
+            "людей",
+            "книгу",
+            "истории",
+            "алексиевич"
+          ]
+        },
+        {
+          "topic_id": 3,
+          "keywords": [
+            "людей",
+            "жизнь",
+            "истории",
+            "книгу",
+            "алексиевич"
+          ]
+        },
+        {
+          "topic_id": 4,
+          "keywords": [
+            "алексиевич",
+            "книгу",
+            "истории",
+            "людей",
+            "жизнь"
+          ]
+        }
+      ],
+      "theme_summary": "Преобладают положительные оценки · хвалят: Мир и сеттинг, Эмоциональность.",
+      "sources": [
+        "Labirint"
+      ],
+      "coverage_note": null
+    },
+    {
+      "book_id": "wd:Q21078219",
+      "stream": null,
+      "reviews_total": 5,
+      "counts": {
+        "negative": 0,
+        "neutral": 0,
+        "positive": 5
+      },
+      "shares": {
+        "positive": 100,
+        "neutral": 0,
+        "negative": 0
+      },
+      "sentiment_source": "lexicon",
+      "themes_positive": [
+        {
+          "theme": "Романтика и отношения",
+          "score": 50
+        },
+        {
+          "theme": "Персонажи",
+          "score": 25
+        },
+        {
+          "theme": "Эмоциональность",
+          "score": 25
+        }
+      ],
+      "themes_negative": [],
+      "topics": [
+        {
+          "topic_id": 0,
+          "keywords": [
+            "анна",
+            "тему",
+            "сборник",
+            "автора"
+          ]
+        },
+        {
+          "topic_id": 1,
+          "keywords": [
+            "тему",
+            "автора",
+            "сборник",
+            "анна"
+          ]
+        },
+        {
+          "topic_id": 2,
+          "keywords": [
+            "сборник",
+            "тему",
+            "анна",
+            "автора"
+          ]
+        },
+        {
+          "topic_id": 3,
+          "keywords": [
+            "тему",
+            "сборник",
+            "анна",
+            "автора"
+          ]
+        }
+      ],
+      "theme_summary": "Преобладают положительные оценки · хвалят: Романтика и отношения, Персонажи.",
+      "sources": [
+        "Labirint"
+      ],
+      "coverage_note": null
+    },
+    {
+      "book_id": "wd:Q21088242",
+      "stream": null,
+      "reviews_total": 5,
+      "counts": {
+        "negative": 0,
+        "neutral": 0,
+        "positive": 5
+      },
+      "shares": {
+        "positive": 100,
+        "neutral": 0,
+        "negative": 0
+      },
+      "sentiment_source": "lexicon",
+      "themes_positive": [
+        {
+          "theme": "Стиль и язык",
+          "score": 66
+        },
+        {
+          "theme": "Мир и сеттинг",
+          "score": 33
+        }
+      ],
+      "themes_negative": [],
+      "topics": [
+        {
+          "topic_id": 0,
+          "keywords": [
+            "книге",
+            "повести",
+            "читается",
+            "наталья"
+          ]
+        },
+        {
+          "topic_id": 1,
+          "keywords": [
+            "читается",
+            "наталья",
+            "повести",
+            "книге"
+          ]
+        },
+        {
+          "topic_id": 2,
+          "keywords": [
+            "повести",
+            "наталья",
+            "книге",
+            "читается"
+          ]
+        },
+        {
+          "topic_id": 3,
+          "keywords": [
+            "читается",
+            "повести",
+            "наталья",
+            "книге"
+          ]
+        }
+      ],
+      "theme_summary": "Преобладают положительные оценки · хвалят: Стиль и язык, Мир и сеттинг.",
+      "sources": [
+        "Labirint"
+      ],
+      "coverage_note": null
+    },
+    {
+      "book_id": "wd:Q21272184",
+      "stream": null,
+      "reviews_total": 5,
+      "counts": {
+        "negative": 0,
+        "neutral": 0,
+        "positive": 5
+      },
+      "shares": {
+        "positive": 100,
+        "neutral": 0,
+        "negative": 0
+      },
+      "sentiment_source": "lexicon",
+      "themes_positive": [
+        {
+          "theme": "Мир и сеттинг",
+          "score": 66
+        },
+        {
+          "theme": "Эмоциональность",
+          "score": 33
+        }
+      ],
+      "themes_negative": [],
+      "topics": [
+        {
+          "topic_id": 0,
+          "keywords": [
+            "книгу",
+            "алексиевич",
+            "жизнь",
+            "людей",
+            "истории"
+          ]
+        },
+        {
+          "topic_id": 1,
+          "keywords": [
+            "истории",
+            "алексиевич",
+            "людей",
+            "книгу",
+            "жизнь"
+          ]
+        },
+        {
+          "topic_id": 2,
+          "keywords": [
+            "жизнь",
+            "людей",
+            "книгу",
+            "истории",
+            "алексиевич"
+          ]
+        },
+        {
+          "topic_id": 3,
+          "keywords": [
+            "людей",
+            "жизнь",
+            "истории",
+            "книгу",
+            "алексиевич"
+          ]
+        },
+        {
+          "topic_id": 4,
+          "keywords": [
+            "алексиевич",
+            "книгу",
+            "истории",
+            "людей",
+            "жизнь"
+          ]
+        }
+      ],
+      "theme_summary": "Преобладают положительные оценки · хвалят: Мир и сеттинг, Эмоциональность.",
+      "sources": [
+        "Labirint"
+      ],
+      "coverage_note": null
+    },
+    {
+      "book_id": "wd:Q2181982",
+      "stream": null,
+      "reviews_total": 12,
+      "counts": {
+        "negative": 0,
+        "neutral": 12,
+        "positive": 0
+      },
+      "shares": {
+        "positive": 0,
+        "neutral": 100,
+        "negative": 0
+      },
+      "sentiment_source": "lexicon",
+      "themes_positive": [],
+      "themes_negative": [],
+      "topics": [
+        {
+          "topic_id": 0,
+          "keywords": [
+            "томаса",
+            "сатпена",
+            "войны",
+            "гражданской",
+            "романе",
+            "сатпен",
+            "мысли",
+            "земли",
+            "долгое",
+            "рода"
+          ]
+        },
+        {
+          "topic_id": 1,
+          "keywords": [
+            "второй",
+            "литературы",
+            "книге",
+            "американской",
+            "середины",
+            "момента",
+            "моих",
+            "минимальное",
+            "космической",
+            "классику"
+          ]
+        },
+        {
+          "topic_id": 2,
+          "keywords": [
+            "каждому",
+            "цепляет",
+            "ценность",
+            "правых",
+            "готика",
+            "дороги",
+            "южная",
+            "точки",
+            "зрения",
+            "хотя"
+          ]
+        },
+        {
+          "topic_id": 3,
+          "keywords": [
+            "жителей",
+            "героев",
+            "многие",
+            "американского",
+            "наполненная",
+            "разных",
+            "сша",
+            "самый",
+            "одного",
+            "главный"
+          ]
+        },
+        {
+          "topic_id": 4,
+          "keywords": [
+            "смерти",
+            "компсон",
+            "квентин",
+            "рассказывает",
+            "семьи",
+            "сказать",
+            "человек",
+            "истории",
+            "историю",
+            "фолкнер"
+          ]
+        }
+      ],
+      "theme_summary": "Преобладают положительные оценки.",
+      "sources": [
+        "Fantlab",
+        "Labirint"
+      ],
+      "coverage_note": null
+    },
+    {
+      "book_id": "wd:Q24932593",
+      "stream": null,
+      "reviews_total": 4,
+      "counts": {
+        "negative": 0,
+        "neutral": 0,
+        "positive": 4
+      },
+      "shares": {
+        "positive": 100,
+        "neutral": 0,
+        "negative": 0
+      },
+      "sentiment_source": "lexicon",
+      "themes_positive": [],
+      "themes_negative": [],
+      "topics": [],
+      "theme_summary": "Преобладают положительные оценки.",
+      "sources": [
+        "Labirint"
+      ],
+      "coverage_note": null
+    },
+    {
+      "book_id": "wd:Q326909",
+      "stream": null,
+      "reviews_total": 22,
+      "counts": {
+        "negative": 5,
+        "neutral": 8,
+        "positive": 9
+      },
+      "shares": {
+        "positive": 41,
+        "neutral": 36,
+        "negative": 23
+      },
+      "sentiment_source": "lexicon",
+      "themes_positive": [
+        {
+          "theme": "Сюжет",
+          "score": 31
+        },
+        {
+          "theme": "Романтика и отношения",
+          "score": 31
+        },
+        {
+          "theme": "Мир и сеттинг",
+          "score": 20
+        },
+        {
+          "theme": "Персонажи",
+          "score": 20
+        },
+        {
+          "theme": "Динамика и напряжение",
+          "score": 20
+        }
+      ],
+      "themes_negative": [
+        {
+          "theme": "Сюжет",
+          "score": 30
+        },
+        {
+          "theme": "Эмоциональность",
+          "score": 26
+        },
+        {
+          "theme": "Персонажи",
+          "score": 20
+        },
+        {
+          "theme": "Романтика и отношения",
+          "score": 20
+        },
+        {
+          "theme": "Мир и сеттинг",
+          "score": 20
+        }
+      ],
+      "topics": [
+        {
+          "topic_id": 0,
+          "keywords": [
+            "статус",
+            "жизнь",
+            "эпохи",
+            "ганно",
+            "христиан",
+            "будденброк",
+            "эпоху",
+            "школе",
+            "фигура",
+            "новой"
+          ]
+        },
+        {
+          "topic_id": 1,
+          "keywords": [
+            "томас",
+            "будденброков",
+            "становится",
+            "особенно",
+            "будденброки",
+            "поколения",
+            "своего",
+            "тони",
+            "ганно",
+            "люди"
+          ]
+        },
+        {
+          "topic_id": 2,
+          "keywords": [
+            "судьбы",
+            "манна",
+            "нобелевскую",
+            "премию",
+            "семья",
+            "немецкой",
+            "одного",
+            "немецкая",
+            "гибели",
+            "одной"
+          ]
+        },
+        {
+          "topic_id": 3,
+          "keywords": [
+            "тянет",
+            "снова",
+            "новое",
+            "роману",
+            "страстей",
+            "перечитывать",
+            "рекорд",
+            "переосмысление",
+            "произвели",
+            "перечитывала"
+          ]
+        },
+        {
+          "topic_id": 4,
+          "keywords": [
+            "хроника",
+            "рода",
+            "семьи",
+            "бюргеров",
+            "части",
+            "целое",
+            "полярные",
+            "читателем",
+            "передаются",
+            "ощущение"
+          ]
+        }
+      ],
+      "theme_summary": "Преобладают положительные оценки · хвалят: Сюжет, Романтика и отношения · критикуют: Сюжет, Эмоциональность.",
+      "sources": [
+        "Fantlab",
+        "Labirint"
+      ],
+      "coverage_note": null
+    },
+    {
+      "book_id": "wd:Q335315",
+      "stream": null,
+      "reviews_total": 38,
+      "counts": {
+        "negative": 3,
+        "neutral": 21,
+        "positive": 14
+      },
+      "shares": {
+        "positive": 37,
+        "neutral": 55,
+        "negative": 8
+      },
+      "sentiment_source": "lexicon",
+      "themes_positive": [
+        {
+          "theme": "Романтика и отношения",
+          "score": 35
+        },
+        {
+          "theme": "Персонажи",
+          "score": 20
+        },
+        {
+          "theme": "Мир и сеттинг",
+          "score": 20
+        },
+        {
+          "theme": "Атмосфера",
+          "score": 20
+        },
+        {
+          "theme": "Сюжет",
+          "score": 20
+        }
+      ],
+      "themes_negative": [
+        {
+          "theme": "Стиль и язык",
+          "score": 44
+        },
+        {
+          "theme": "Персонажи",
+          "score": 22
+        },
+        {
+          "theme": "Эмоциональность",
+          "score": 20
+        },
+        {
+          "theme": "Романтика и отношения",
+          "score": 20
+        },
+        {
+          "theme": "Юмор",
+          "score": 20
+        }
+      ],
+      "topics": [
+        {
+          "topic_id": 0,
+          "keywords": [
+            "сенкевич",
+            "нерона",
+            "рима",
+            "людей",
+            "христиан",
+            "петроний",
+            "христа",
+            "жизни",
+            "героев",
+            "петрония"
+          ]
+        },
+        {
+          "topic_id": 1,
+          "keywords": [
+            "красиво",
+            "показан",
+            "язычники",
+            "красочно",
+            "написан",
+            "риме",
+            "взгляд",
+            "древний",
+            "вероятно",
+            "авторов"
+          ]
+        },
+        {
+          "topic_id": 2,
+          "keywords": [
+            "люди",
+            "вечного",
+            "давно",
+            "гибели",
+            "многом",
+            "равнодушен",
+            "далеко",
+            "горел",
+            "исторический",
+            "нерон"
+          ]
+        },
+        {
+          "topic_id": 3,
+          "keywords": [
+            "христианства",
+            "христианином",
+            "интересуются",
+            "показывает",
+            "образно",
+            "напоминает",
+            "насаждал",
+            "ними",
+            "меч",
+            "меры"
+          ]
+        },
+        {
+          "topic_id": 4,
+          "keywords": [
+            "веры",
+            "полностью",
+            "идеи",
+            "религия",
+            "вера",
+            "христианство",
+            "проблемы",
+            "каждого",
+            "мере",
+            "времени"
+          ]
+        }
+      ],
+      "theme_summary": "Преобладают положительные оценки · хвалят: Романтика и отношения, Персонажи · критикуют: Стиль и язык, Персонажи.",
+      "sources": [
+        "Fantlab",
+        "Labirint"
+      ],
+      "coverage_note": null
+    },
+    {
+      "book_id": "wd:Q457289",
+      "stream": null,
+      "reviews_total": 38,
+      "counts": {
+        "negative": 3,
+        "neutral": 18,
+        "positive": 17
+      },
+      "shares": {
+        "positive": 45,
+        "neutral": 47,
+        "negative": 8
+      },
+      "sentiment_source": "lexicon",
+      "themes_positive": [
+        {
+          "theme": "Мир и сеттинг",
+          "score": 28
+        },
+        {
+          "theme": "Романтика и отношения",
+          "score": 20
+        },
+        {
+          "theme": "Персонажи",
+          "score": 20
+        },
+        {
+          "theme": "Стиль и язык",
+          "score": 20
+        },
+        {
+          "theme": "Сюжет",
+          "score": 20
+        }
+      ],
+      "themes_negative": [
+        {
+          "theme": "Мир и сеттинг",
+          "score": 66
+        },
+        {
+          "theme": "Сюжет",
+          "score": 33
+        }
+      ],
+      "topics": [
+        {
+          "topic_id": 0,
+          "keywords": [
+            "сиддхарта",
+            "жизни",
+            "гессе",
+            "путь",
+            "сиддхартхи",
+            "героя",
+            "сиддхартха",
+            "время",
+            "имя",
+            "главного"
+          ]
+        },
+        {
+          "topic_id": 1,
+          "keywords": [
+            "человека",
+            "очередной",
+            "знаю",
+            "буддизме",
+            "содержания",
+            "человек",
+            "гессе",
+            "путь",
+            "всей",
+            "глазами"
+          ]
+        },
+        {
+          "topic_id": 2,
+          "keywords": [
+            "месту",
+            "рекомендую",
+            "книгу",
+            "издание",
+            "назад",
+            "перевернула",
+            "glasses",
+            "лет",
+            "делу",
+            "подряд"
+          ]
+        },
+        {
+          "topic_id": 3,
+          "keywords": [
+            "слов",
+            "сказать",
+            "какие",
+            "определения",
+            "главы",
+            "вновь",
+            "книг",
+            "получилось",
+            "ощущали",
+            "раньше"
+          ]
+        },
+        {
+          "topic_id": 4,
+          "keywords": [
+            "бытия",
+            "частицу",
+            "каждую",
+            "замечает",
+            "везде",
+            "пытается",
+            "самое",
+            "цель",
+            "человека",
+            "человек"
+          ]
+        }
+      ],
+      "theme_summary": "Преобладают положительные оценки · хвалят: Мир и сеттинг, Романтика и отношения · критикуют: Мир и сеттинг, Сюжет.",
+      "sources": [
+        "Fantlab",
+        "Labirint"
+      ],
+      "coverage_note": null
+    },
+    {
+      "book_id": "wd:Q637200",
+      "stream": null,
+      "reviews_total": 1,
+      "counts": {
+        "negative": 0,
+        "neutral": 0,
+        "positive": 1
+      },
+      "shares": {
+        "positive": 100,
+        "neutral": 0,
+        "negative": 0
+      },
+      "sentiment_source": "lexicon",
+      "themes_positive": [
+        {
+          "theme": "Стиль и язык",
+          "score": 87
+        },
+        {
+          "theme": "Сюжет",
+          "score": 20
+        }
+      ],
+      "themes_negative": [],
+      "topics": [],
+      "theme_summary": "Преобладают положительные оценки · хвалят: Стиль и язык, Сюжет.",
+      "sources": [
+        "Labirint"
+      ],
+      "coverage_note": "мало отзывов: 1 < 3"
+    },
+    {
+      "book_id": "wd:Q641651",
+      "stream": null,
+      "reviews_total": 6,
+      "counts": {
+        "negative": 0,
+        "neutral": 1,
+        "positive": 5
+      },
+      "shares": {
+        "positive": 83,
+        "neutral": 17,
+        "negative": 0
+      },
+      "sentiment_source": "lexicon",
+      "themes_positive": [
+        {
+          "theme": "Стиль и язык",
+          "score": 44
+        },
+        {
+          "theme": "Романтика и отношения",
+          "score": 20
+        },
+        {
+          "theme": "Атмосфера",
+          "score": 20
+        },
+        {
+          "theme": "Персонажи",
+          "score": 20
+        },
+        {
+          "theme": "Эмоциональность",
+          "score": 20
+        }
+      ],
+      "themes_negative": [],
+      "topics": [
+        {
+          "topic_id": 0,
+          "keywords": [
+            "слог",
+            "получила",
+            "легко",
+            "книгу",
+            "женская"
+          ]
+        },
+        {
+          "topic_id": 1,
+          "keywords": [
+            "женская",
+            "легко",
+            "слог",
+            "получила",
+            "книгу"
+          ]
+        },
+        {
+          "topic_id": 2,
+          "keywords": [
+            "получила",
+            "слог",
+            "легко",
+            "книгу",
+            "женская"
+          ]
+        },
+        {
+          "topic_id": 3,
+          "keywords": [
+            "книгу",
+            "легко",
+            "слог",
+            "получила",
+            "женская"
+          ]
+        },
+        {
+          "topic_id": 4,
+          "keywords": [
+            "легко",
+            "книгу",
+            "слог",
+            "получила",
+            "женская"
+          ]
+        }
+      ],
+      "theme_summary": "Преобладают положительные оценки · хвалят: Стиль и язык, Романтика и отношения.",
+      "sources": [
+        "Fantlab",
+        "Labirint"
+      ],
+      "coverage_note": null
+    },
+    {
+      "book_id": "wd:Q7939693",
+      "stream": null,
+      "reviews_total": 5,
+      "counts": {
+        "negative": 1,
+        "neutral": 1,
+        "positive": 3
+      },
+      "shares": {
+        "positive": 60,
+        "neutral": 20,
+        "negative": 20
+      },
+      "sentiment_source": "lexicon",
+      "themes_positive": [
+        {
+          "theme": "Атмосфера",
+          "score": 33
+        },
+        {
+          "theme": "Эмоциональность",
+          "score": 33
+        },
+        {
+          "theme": "Мир и сеттинг",
+          "score": 33
+        }
+      ],
+      "themes_negative": [],
+      "topics": [
+        {
+          "topic_id": 0,
+          "keywords": [
+            "трагедия",
+            "страшная",
+            "истории",
+            "чернобыле",
+            "елена",
+            "действительно"
+          ]
+        },
+        {
+          "topic_id": 1,
+          "keywords": [
+            "елена",
+            "действительно",
+            "истории",
+            "чернобыле",
+            "трагедия",
+            "страшная"
+          ]
+        },
+        {
+          "topic_id": 2,
+          "keywords": [
+            "истории",
+            "чернобыле",
+            "трагедия",
+            "страшная",
+            "елена",
+            "действительно"
+          ]
+        },
+        {
+          "topic_id": 3,
+          "keywords": [
+            "чернобыле",
+            "трагедия",
+            "страшная",
+            "истории",
+            "елена",
+            "действительно"
+          ]
+        },
+        {
+          "topic_id": 4,
+          "keywords": [
+            "чернобыле",
+            "трагедия",
+            "страшная",
+            "истории",
+            "елена",
+            "действительно"
+          ]
+        }
+      ],
+      "theme_summary": "Преобладают положительные оценки · хвалят: Атмосфера, Эмоциональность.",
+      "sources": [
+        "Labirint"
+      ],
+      "coverage_note": null
+    },
+    {
+      "book_id": "wd:Q828296",
+      "stream": null,
+      "reviews_total": 16,
+      "counts": {
+        "negative": 0,
+        "neutral": 5,
+        "positive": 11
+      },
+      "shares": {
+        "positive": 69,
+        "neutral": 31,
+        "negative": 0
+      },
+      "sentiment_source": "lexicon",
+      "themes_positive": [
+        {
+          "theme": "Романтика и отношения",
+          "score": 31
+        },
+        {
+          "theme": "Эмоциональность",
+          "score": 20
+        },
+        {
+          "theme": "Персонажи",
+          "score": 20
+        },
+        {
+          "theme": "Стиль и язык",
+          "score": 20
+        },
+        {
+          "theme": "Атмосфера",
+          "score": 20
+        }
+      ],
+      "themes_negative": [],
+      "topics": [
+        {
+          "topic_id": 0,
+          "keywords": [
+            "ашенбах",
+            "герой",
+            "писатель",
+            "замечает",
+            "средствами",
+            "возможно",
+            "совершенно",
+            "удалось",
+            "твердокаменности",
+            "редко"
+          ]
+        },
+        {
+          "topic_id": 1,
+          "keywords": [
+            "интересно",
+            "университете",
+            "эстетом",
+            "цензура",
+            "бабушки",
+            "бегает",
+            "некогда",
+            "филистерское",
+            "учесть",
+            "берегу"
+          ]
+        },
+        {
+          "topic_id": 2,
+          "keywords": [
+            "запах",
+            "служит",
+            "красоты",
+            "манн",
+            "утвердительным",
+            "фантасмагорию",
+            "ценитель",
+            "художник",
+            "милости",
+            "мимо"
+          ]
+        },
+        {
+          "topic_id": 3,
+          "keywords": [
+            "любви",
+            "своей",
+            "ашенбах",
+            "любовного",
+            "сила",
+            "красоты",
+            "писатель",
+            "манн",
+            "виде",
+            "власти"
+          ]
+        },
+        {
+          "topic_id": 4,
+          "keywords": [
+            "санни",
+            "причину",
+            "книгу",
+            "конце",
+            "действительно",
+            "своей",
+            "слово",
+            "интересно",
+            "языка",
+            "юности"
+          ]
+        }
+      ],
+      "theme_summary": "Преобладают положительные оценки · хвалят: Романтика и отношения, Эмоциональность.",
+      "sources": [
+        "Fantlab",
+        "Labirint"
+      ],
+      "coverage_note": null
+    }
+  ]
+}

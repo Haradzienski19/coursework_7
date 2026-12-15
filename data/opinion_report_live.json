@@ -1,0 +1,322 @@
+{
+  "run_id": "opinion:20261210T125227:8dd84c",
+  "as_of": 20261208,
+  "trend_run_id": "trend:20261210T124243:bca790",
+  "sentiment_source": "lexicon",
+  "sources": [
+    "fantlab",
+    "labirint",
+    "goodreads"
+  ],
+  "degraded_sources": [],
+  "stats": {
+    "books_targeted": 3,
+    "books_with_reviews": 3,
+    "reviews_stored": 24,
+    "streams": {
+      "second_wave": 2,
+      "new_wave": 1
+    },
+    "degraded_sources": [],
+    "sentiment_source": "lexicon"
+  },
+  "books": [
+    {
+      "book_id": "wd:Q11678",
+      "stream": "second_wave",
+      "reviews_total": 17,
+      "counts": {
+        "negative": 1,
+        "neutral": 13,
+        "positive": 3
+      },
+      "shares": {
+        "positive": 18,
+        "neutral": 76,
+        "negative": 6
+      },
+      "sentiment_source": "lexicon",
+      "themes_positive": [
+        {
+          "theme": "Персонажи",
+          "score": 44
+        },
+        {
+          "theme": "Сюжет",
+          "score": 20
+        },
+        {
+          "theme": "Оригинальность",
+          "score": 20
+        },
+        {
+          "theme": "Стиль и язык",
+          "score": 20
+        },
+        {
+          "theme": "Романтика и отношения",
+          "score": 20
+        }
+      ],
+      "themes_negative": [
+        {
+          "theme": "Сюжет",
+          "score": 25
+        },
+        {
+          "theme": "Персонажи",
+          "score": 25
+        },
+        {
+          "theme": "Романтика и отношения",
+          "score": 25
+        },
+        {
+          "theme": "Темп",
+          "score": 20
+        },
+        {
+          "theme": "Эмоциональность",
+          "score": 20
+        }
+      ],
+      "topics": [
+        {
+          "topic_id": 0,
+          "keywords": [
+            "snow",
+            "there",
+            "games",
+            "him",
+            "lucy",
+            "like",
+            "too",
+            "hunger",
+            "coriolanus",
+            "even"
+          ]
+        },
+        {
+          "topic_id": 1,
+          "keywords": [
+            "китнисс",
+            "всё",
+            "игры",
+            "героини",
+            "голодные",
+            "коллинз",
+            "либо",
+            "слишком",
+            "главной",
+            "неужели"
+          ]
+        },
+        {
+          "topic_id": 2,
+          "keywords": [
+            "её",
+            "мир",
+            "герои",
+            "бедность",
+            "имеет",
+            "решила",
+            "ужасен",
+            "такое",
+            "рабы",
+            "героиня"
+          ]
+        },
+        {
+          "topic_id": 3,
+          "keywords": [
+            "несколько",
+            "почему",
+            "неё",
+            "одни",
+            "верю",
+            "деле",
+            "погибнут",
+            "те",
+            "будем",
+            "взяли"
+          ]
+        },
+        {
+          "topic_id": 4,
+          "keywords": [
+            "10",
+            "suzanne",
+            "children",
+            "games",
+            "has",
+            "collins",
+            "hunger",
+            "re",
+            "scholastic",
+            "several"
+          ]
+        }
+      ],
+      "theme_summary": "Отзывы в целом склоняются к положительным; лучше всего отмечают персонажи, сюжет; чаще критикуют сюжет, персонажи.",
+      "sources": [
+        "Fantlab",
+        "Labirint",
+        "Goodreads"
+      ],
+      "coverage_note": null
+    },
+    {
+      "book_id": "wd:Q140680470",
+      "stream": "new_wave",
+      "reviews_total": 5,
+      "counts": {
+        "negative": 0,
+        "neutral": 5,
+        "positive": 0
+      },
+      "shares": {
+        "positive": 0,
+        "neutral": 100,
+        "negative": 0
+      },
+      "sentiment_source": "lexicon",
+      "themes_positive": [],
+      "themes_negative": [],
+      "topics": [
+        {
+          "topic_id": 0,
+          "keywords": [
+            "персонажи",
+            "11",
+            "04",
+            "прочитать",
+            "13",
+            "товар",
+            "рейтинг",
+            "рецензий",
+            "рецензия",
+            "понравилась"
+          ]
+        },
+        {
+          "topic_id": 1,
+          "keywords": [
+            "лучшее",
+            "автора",
+            "отдохнуть",
+            "лекарство",
+            "развернуть",
+            "любви",
+            "2022",
+            "рецензия",
+            "товар",
+            "рейтинг"
+          ]
+        },
+        {
+          "topic_id": 2,
+          "keywords": [
+            "елена",
+            "13",
+            "2022",
+            "рецензия",
+            "товар",
+            "куплен",
+            "рейтинг",
+            "рецензий",
+            "понравилась",
+            "оценок"
+          ]
+        },
+        {
+          "topic_id": 3,
+          "keywords": [
+            "прочитать",
+            "истории",
+            "04",
+            "лекарство",
+            "лучшее",
+            "отдохнуть",
+            "автора",
+            "елена",
+            "любви",
+            "2022"
+          ]
+        },
+        {
+          "topic_id": 4,
+          "keywords": [
+            "истории",
+            "развернуть",
+            "персонажи",
+            "11",
+            "любви",
+            "13",
+            "2022",
+            "рецензия",
+            "товар",
+            "рейтинг"
+          ]
+        }
+      ],
+      "theme_summary": "Отзывы в целом склоняются к положительным.",
+      "sources": [
+        "Labirint"
+      ],
+      "coverage_note": null
+    },
+    {
+      "book_id": "wd:Q79762",
+      "stream": "second_wave",
+      "reviews_total": 2,
+      "counts": {
+        "negative": 0,
+        "neutral": 2,
+        "positive": 0
+      },
+      "shares": {
+        "positive": 0,
+        "neutral": 100,
+        "negative": 0
+      },
+      "sentiment_source": "lexicon",
+      "themes_positive": [],
+      "themes_negative": [],
+      "topics": [
+        {
+          "topic_id": 0,
+          "keywords": [
+            "февраля",
+            "товар",
+            "рецензия",
+            "рецензий",
+            "рейтинг",
+            "развернуть",
+            "понравилась",
+            "оценок",
+            "куплен"
+          ]
+        },
+        {
+          "topic_id": 1,
+          "keywords": [
+            "февраля",
+            "товар",
+            "рецензия",
+            "рецензий",
+            "рейтинг",
+            "развернуть",
+            "понравилась",
+            "оценок",
+            "куплен"
+          ]
+        }
+      ],
+      "theme_summary": "Отзывы в целом склоняются к положительным.",
+      "sources": [
+        "Labirint"
+      ],
+      "coverage_note": "мало отзывов: 2 < 3"
+    }
+  ]
+}

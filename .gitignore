@@ -1,0 +1,97 @@
+# Виртуальные окружения
+.venv/
+venv/
+env/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+build/
+dist/
+.eggs/
+
+# Кэши инструментов
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.cache/
+.hypothesis/
+
+# Покрытие
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+
+# Секреты и окружение
+.env
+.env.*
+!.env.example
+
+# Данные, снимки и кэши (тяжёлые, не коммитятся)
+*.duckdb
+*.duckdb.wal
+*.duckdb-wal
+*.duckdb.tmp
+*.duckdb-tmp
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm
+*.db
+*.jsonl
+*.jsonl.gz
+data/results/*
+!data/results/evaluation_report.json
+!data/results/experiment_report.json
+!data/results/experiment_report.md
+!data/results/experiment_scenarios.csv
+!data/results/experiment_search_conditions.csv
+data/build_snapshot.log
+data/*.log
+data/*.err
+
+# Архивы
+*.zip
+*.rar
+*.7z
+*.tar
+*.tar.gz
+*.tgz
+
+# Локальные веса и кэш моделей
+saved_models/
+huggingface/
+models/
+*.pt
+*.pth
+*.pkl
+*.joblib
+*.bin
+*.safetensors
+*.onnx
+
+# node
+node_modules/
+
+# Доказательная база legacy_archive (файлы остаются на диске, в Git не попадают)
+legacy_archive/**/__pycache__/
+legacy_archive/**/*.pyc
+legacy_archive/**/*.png
+legacy_archive/**/*.gz
+legacy_archive/**/*.pt
+legacy_archive/**/*.pkl
+legacy_archive/**/local_model/
+legacy_archive/**/bert_model/
+legacy_archive/analysis_report.json
+legacy_archive/goodreads_reviews.json
+legacy_archive/test_kurs/requirements.txt
+
+# ОС и IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp

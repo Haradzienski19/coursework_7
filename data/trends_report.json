@@ -1,0 +1,697 @@
+{
+  "run_id": "trend:20261214T043942:633ba8",
+  "as_of": 20261212,
+  "thresholds": {
+    "min_daily_views": 5.0,
+    "min_year_views": 500,
+    "min_active_days_30": 10,
+    "new_z": 1.2,
+    "new_accel": -1.0,
+    "new_baseline_ratio_max": 0.5,
+    "classic_z": 1.5,
+    "persistence_min": 0.5,
+    "early_accel": 0.9,
+    "early_z_min": 0.3,
+    "early_z_max": 2.0,
+    "world_z_min": 0.8,
+    "world_ru_gap": 0.25,
+    "early_volume_quantile": 0.95,
+    "nobel_z": 0.3,
+    "direction_min_books": 2,
+    "direction_single_score": 3.0
+  },
+  "stats": {
+    "books_scanned": 1500,
+    "books_passed_gate": 1242,
+    "signals": 24,
+    "directions": 4,
+    "nobel_cases": 2,
+    "stream_counts": {
+      "new_wave": 10,
+      "second_wave": 13,
+      "rising_early": 1
+    },
+    "early_volume_cap": 1725.652
+  },
+  "stream_counts": {
+    "new_wave": 10,
+    "second_wave": 13,
+    "rising_early": 1
+  },
+  "signals": [
+    {
+      "rank": 1,
+      "book_id": "wd:Q142392843",
+      "title": "Margo's Got Money Troubles",
+      "stream": "new_wave",
+      "score": 3.323,
+      "age_category": "new",
+      "first_published_year": 2024,
+      "z_score_30": 2.5787,
+      "accel_7_30": 1.4886,
+      "views_30": 2458,
+      "ru_share_30": 0.0,
+      "flags": [
+        "early_signal",
+        "world_leads_ru"
+      ],
+      "reasons": [
+        "mu30=81.93 (порог 5.0)",
+        "active_days_30=30 (порог 10)",
+        "новинка: год=2024 (publication), возраст <= 2 лет",
+        "z_30=2.58 >= 1.2",
+        "accel=1.49 >= -1.0",
+        "baseline_ratio=0.14 <= 0.5"
+      ]
+    },
+    {
+      "rank": 2,
+      "book_id": "wd:Q3226328",
+      "title": "Свидание",
+      "stream": "second_wave",
+      "score": 2.727,
+      "age_category": "classic",
+      "first_published_year": 1850,
+      "z_score_30": 2.5095,
+      "accel_7_30": 0.2351,
+      "views_30": 541,
+      "ru_share_30": 0.982,
+      "flags": [
+        "ru_signal"
+      ],
+      "reasons": [
+        "mu30=18.03 (порог 5.0)",
+        "active_days_30=30 (порог 10)",
+        "возраст=classic",
+        "z_30=2.51 >= 1.5",
+        "persistence=0.93 >= 0.5"
+      ]
+    },
+    {
+      "rank": 3,
+      "book_id": "wd:Q126390804",
+      "title": "Рассвет жатвы",
+      "stream": "new_wave",
+      "score": 2.513,
+      "age_category": "new",
+      "first_published_year": 2025,
+      "z_score_30": 2.513,
+      "accel_7_30": -0.9433,
+      "views_30": 981075,
+      "ru_share_30": 0.0,
+      "flags": [
+        "world_leads_ru"
+      ],
+      "reasons": [
+        "mu30=32702.50 (порог 5.0)",
+        "active_days_30=30 (порог 10)",
+        "новинка: год=2025 (publication), возраст <= 2 лет",
+        "z_30=2.51 >= 1.2",
+        "accel=-0.94 >= -1.0",
+        "baseline_ratio=0.19 <= 0.5"
+      ]
+    },
+    {
+      "rank": 4,
+      "book_id": "wd:Q3208630",
+      "title": "Тина",
+      "stream": "second_wave",
+      "score": 2.4231,
+      "age_category": "classic",
+      "first_published_year": 1886,
+      "z_score_30": 2.3231,
+      "accel_7_30": -0.0779,
+      "views_30": 3762,
+      "ru_share_30": 0.955,
+      "flags": [
+        "ru_signal"
+      ],
+      "reasons": [
+        "mu30=125.40 (порог 5.0)",
+        "active_days_30=30 (порог 10)",
+        "возраст=classic",
+        "z_30=2.32 >= 1.5",
+        "persistence=0.73 >= 0.5"
+      ]
+    },
+    {
+      "rank": 5,
+      "book_id": "wd:Q31506",
+      "title": "Горец",
+      "stream": "second_wave",
+      "score": 2.3046,
+      "age_category": "classic",
+      "first_published_year": 1933,
+      "z_score_30": 1.6296,
+      "accel_7_30": 1.15,
+      "views_30": 10600,
+      "ru_share_30": 0.898,
+      "flags": [
+        "early_signal",
+        "ru_signal"
+      ],
+      "reasons": [
+        "mu30=353.33 (порог 5.0)",
+        "active_days_30=30 (порог 10)",
+        "возраст=classic",
+        "z_30=1.63 >= 1.5",
+        "persistence=0.80 >= 0.5"
+      ]
+    },
+    {
+      "rank": 6,
+      "book_id": "wd:Q2467862",
+      "title": "Муму",
+      "stream": "second_wave",
+      "score": 2.2673,
+      "age_category": "classic",
+      "first_published_year": 1852,
+      "z_score_30": 1.7901,
+      "accel_7_30": 0.7544,
+      "views_30": 13152,
+      "ru_share_30": 0.84,
+      "flags": [
+        "ru_signal"
+      ],
+      "reasons": [
+        "mu30=438.40 (порог 5.0)",
+        "active_days_30=30 (порог 10)",
+        "возраст=classic",
+        "z_30=1.79 >= 1.5",
+        "persistence=0.80 >= 0.5"
+      ]
+    },
+    {
+      "rank": 7,
+      "book_id": "wd:Q135084451",
+      "title": "The Man Who Saw Seconds",
+      "stream": "new_wave",
+      "score": 2.1515,
+      "age_category": "new",
+      "first_published_year": 2024,
+      "z_score_30": 2.1515,
+      "accel_7_30": -0.6906,
+      "views_30": 679,
+      "ru_share_30": 0.0,
+      "flags": [
+        "world_leads_ru"
+      ],
+      "reasons": [
+        "mu30=22.63 (порог 5.0)",
+        "active_days_30=30 (порог 10)",
+        "новинка: год=2024 (publication), возраст <= 2 лет",
+        "z_30=2.15 >= 1.2",
+        "accel=-0.69 >= -1.0",
+        "baseline_ratio=0.19 <= 0.5"
+      ]
+    },
+    {
+      "rank": 8,
+      "book_id": "wd:Q3224080",
+      "title": "Бирюк",
+      "stream": "second_wave",
+      "score": 2.0851,
+      "age_category": "classic",
+      "first_published_year": 1847,
+      "z_score_30": 1.9851,
+      "accel_7_30": -0.5816,
+      "views_30": 848,
+      "ru_share_30": 0.972,
+      "flags": [
+        "ru_signal"
+      ],
+      "reasons": [
+        "mu30=28.27 (порог 5.0)",
+        "active_days_30=30 (порог 10)",
+        "возраст=classic",
+        "z_30=1.99 >= 1.5",
+        "persistence=0.97 >= 0.5"
+      ]
+    },
+    {
+      "rank": 9,
+      "book_id": "wd:Q862536",
+      "title": "Три толстяка",
+      "stream": "second_wave",
+      "score": 2.0752,
+      "age_category": "classic",
+      "first_published_year": 1924,
+      "z_score_30": 1.9752,
+      "accel_7_30": -0.8143,
+      "views_30": 1087,
+      "ru_share_30": 0.833,
+      "flags": [
+        "ru_signal"
+      ],
+      "reasons": [
+        "mu30=36.23 (порог 5.0)",
+        "active_days_30=30 (порог 10)",
+        "возраст=classic",
+        "z_30=1.98 >= 1.5",
+        "persistence=0.97 >= 0.5"
+      ]
+    },
+    {
+      "rank": 10,
+      "book_id": "wd:Q4184743",
+      "title": "Заколдованное место",
+      "stream": "second_wave",
+      "score": 2.0683,
+      "age_category": "classic",
+      "first_published_year": 1832,
+      "z_score_30": 1.9683,
+      "accel_7_30": -0.7287,
+      "views_30": 2141,
+      "ru_share_30": 0.929,
+      "flags": [
+        "ru_signal"
+      ],
+      "reasons": [
+        "mu30=71.37 (порог 5.0)",
+        "active_days_30=30 (порог 10)",
+        "возраст=classic",
+        "z_30=1.97 >= 1.5",
+        "persistence=0.80 >= 0.5"
+      ]
+    },
+    {
+      "rank": 11,
+      "book_id": "wd:Q3226084",
+      "title": "Хорь и Калиныч",
+      "stream": "second_wave",
+      "score": 2.0369,
+      "age_category": "classic",
+      "first_published_year": 1846,
+      "z_score_30": 1.9369,
+      "accel_7_30": -0.6242,
+      "views_30": 1019,
+      "ru_share_30": 0.98,
+      "flags": [
+        "ru_signal"
+      ],
+      "reasons": [
+        "mu30=33.97 (порог 5.0)",
+        "active_days_30=30 (порог 10)",
+        "возраст=classic",
+        "z_30=1.94 >= 1.5",
+        "persistence=0.90 >= 0.5"
+      ]
+    },
+    {
+      "rank": 12,
+      "book_id": "wd:Q140680470",
+      "title": "Обещай мне, Америка",
+      "stream": "new_wave",
+      "score": 1.9897,
+      "age_category": "new",
+      "first_published_year": 2026,
+      "z_score_30": 1.9897,
+      "accel_7_30": -0.737,
+      "views_30": 18394,
+      "ru_share_30": 0.034,
+      "flags": [],
+      "reasons": [
+        "mu30=613.13 (порог 5.0)",
+        "active_days_30=30 (порог 10)",
+        "новинка: год=2026 (publication), возраст <= 2 лет",
+        "z_30=1.99 >= 1.2",
+        "accel=-0.74 >= -1.0",
+        "baseline_ratio=0.17 <= 0.5"
+      ]
+    },
+    {
+      "rank": 13,
+      "book_id": "wd:Q4406924",
+      "title": "Самоубийца",
+      "stream": "second_wave",
+      "score": 1.9788,
+      "age_category": "classic",
+      "first_published_year": 1928,
+      "z_score_30": 1.9788,
+      "accel_7_30": -0.9185,
+      "views_30": 3840,
+      "ru_share_30": 0.286,
+      "flags": [
+        "world_leads_ru"
+      ],
+      "reasons": [
+        "mu30=128.00 (порог 5.0)",
+        "active_days_30=30 (порог 10)",
+        "возраст=classic",
+        "z_30=1.98 >= 1.5",
+        "persistence=0.93 >= 0.5"
+      ]
+    },
+    {
+      "rank": 14,
+      "book_id": "wd:Q4309183",
+      "title": "Мцыри",
+      "stream": "second_wave",
+      "score": 1.7523,
+      "age_category": "classic",
+      "first_published_year": 1838,
+      "z_score_30": 1.6523,
+      "accel_7_30": -1.0252,
+      "views_30": 6929,
+      "ru_share_30": 0.952,
+      "flags": [
+        "ru_signal"
+      ],
+      "reasons": [
+        "mu30=230.97 (порог 5.0)",
+        "active_days_30=30 (порог 10)",
+        "возраст=classic",
+        "z_30=1.65 >= 1.5",
+        "persistence=0.87 >= 0.5"
+      ]
+    },
+    {
+      "rank": 15,
+      "book_id": "wd:Q191380",
+      "title": "Собор Парижской Богоматери",
+      "stream": "second_wave",
+      "score": 1.7508,
+      "age_category": "classic",
+      "first_published_year": 1831,
+      "z_score_30": 1.7508,
+      "accel_7_30": -0.1888,
+      "views_30": 165054,
+      "ru_share_30": 0.055,
+      "flags": [
+        "world_leads_ru"
+      ],
+      "reasons": [
+        "mu30=5501.80 (порог 5.0)",
+        "active_days_30=30 (порог 10)",
+        "возраст=classic",
+        "z_30=1.75 >= 1.5",
+        "persistence=0.63 >= 0.5"
+      ]
+    },
+    {
+      "rank": 16,
+      "book_id": "wd:Q2379240",
+      "title": "Дубровский",
+      "stream": "second_wave",
+      "score": 1.7213,
+      "age_category": "classic",
+      "first_published_year": 1833,
+      "z_score_30": 1.6213,
+      "accel_7_30": -1.305,
+      "views_30": 14173,
+      "ru_share_30": 0.952,
+      "flags": [
+        "ru_signal"
+      ],
+      "reasons": [
+        "mu30=472.43 (порог 5.0)",
+        "active_days_30=30 (порог 10)",
+        "возраст=classic",
+        "z_30=1.62 >= 1.5",
+        "persistence=0.87 >= 0.5"
+      ]
+    },
+    {
+      "rank": 17,
+      "book_id": "wd:Q137557468",
+      "title": "Мыслящие машины Дженсена Хуанга: История Nvidia и мировой ИИ-революции",
+      "stream": "new_wave",
+      "score": 1.6159,
+      "age_category": "new",
+      "first_published_year": 2025,
+      "z_score_30": 1.6159,
+      "accel_7_30": -0.488,
+      "views_30": 2229,
+      "ru_share_30": 0.0,
+      "flags": [
+        "world_leads_ru"
+      ],
+      "reasons": [
+        "mu30=74.30 (порог 5.0)",
+        "active_days_30=30 (порог 10)",
+        "новинка: год=2025 (publication), возраст <= 2 лет",
+        "z_30=1.62 >= 1.2",
+        "accel=-0.49 >= -1.0",
+        "baseline_ratio=0.26 <= 0.5"
+      ]
+    },
+    {
+      "rank": 18,
+      "book_id": "wd:Q136089113",
+      "title": "Человек с клеймом",
+      "stream": "rising_early",
+      "score": 1.6147,
+      "age_category": "new",
+      "first_published_year": 2025,
+      "z_score_30": 0.828,
+      "accel_7_30": 1.5732,
+      "views_30": 19080,
+      "ru_share_30": 0.102,
+      "flags": [
+        "early_signal",
+        "world_leads_ru",
+        "reprint_risk"
+      ],
+      "reasons": [
+        "mu30=636.00 (порог 5.0)",
+        "active_days_30=30 (порог 10)",
+        "год свежий, но baseline_ratio=0.74",
+        "accel=1.57 >= 0.9",
+        "z_30=0.83 в диапазоне [0.3; 2.0)",
+        "мир опережает RU: z_world=0.87, z_ru=-0.07"
+      ]
+    },
+    {
+      "rank": 19,
+      "book_id": "wd:Q136470887",
+      "title": "The New Age of Sexism",
+      "stream": "new_wave",
+      "score": 1.5558,
+      "age_category": "new",
+      "first_published_year": 2025,
+      "z_score_30": 1.5558,
+      "accel_7_30": -0.2256,
+      "views_30": 387,
+      "ru_share_30": 0.0,
+      "flags": [
+        "world_leads_ru"
+      ],
+      "reasons": [
+        "mu30=12.90 (порог 5.0)",
+        "active_days_30=30 (порог 10)",
+        "новинка: год=2025 (publication), возраст <= 2 лет",
+        "z_30=1.56 >= 1.2",
+        "accel=-0.23 >= -1.0",
+        "baseline_ratio=0.30 <= 0.5"
+      ]
+    },
+    {
+      "rank": 20,
+      "book_id": "wd:Q2418554",
+      "title": "Дама с собачкой",
+      "stream": "second_wave",
+      "score": 1.5452,
+      "age_category": "classic",
+      "first_published_year": 1898,
+      "z_score_30": 1.5452,
+      "accel_7_30": -1.2623,
+      "views_30": 36926,
+      "ru_share_30": 0.035,
+      "flags": [
+        "world_leads_ru"
+      ],
+      "reasons": [
+        "mu30=1230.87 (порог 5.0)",
+        "active_days_30=30 (порог 10)",
+        "возраст=classic",
+        "z_30=1.55 >= 1.5",
+        "persistence=1.00 >= 0.5"
+      ]
+    },
+    {
+      "rank": 21,
+      "book_id": "wd:Q125176536",
+      "title": "Exordia",
+      "stream": "new_wave",
+      "score": 1.5414,
+      "age_category": "new",
+      "first_published_year": 2024,
+      "z_score_30": 1.2643,
+      "accel_7_30": 0.5542,
+      "views_30": 769,
+      "ru_share_30": 0.0,
+      "flags": [
+        "world_leads_ru"
+      ],
+      "reasons": [
+        "mu30=25.63 (порог 5.0)",
+        "active_days_30=30 (порог 10)",
+        "новинка: год=2024 (publication), возраст <= 2 лет",
+        "z_30=1.26 >= 1.2",
+        "accel=0.55 >= -1.0",
+        "baseline_ratio=0.38 <= 0.5"
+      ]
+    },
+    {
+      "rank": 22,
+      "book_id": "wd:Q131401911",
+      "title": "A Sunny Place for Shady People",
+      "stream": "new_wave",
+      "score": 1.5408,
+      "age_category": "new",
+      "first_published_year": 2024,
+      "z_score_30": 1.54,
+      "accel_7_30": 0.0017,
+      "views_30": 484,
+      "ru_share_30": 0.0,
+      "flags": [
+        "world_leads_ru"
+      ],
+      "reasons": [
+        "mu30=16.13 (порог 5.0)",
+        "active_days_30=30 (порог 10)",
+        "новинка: год=2024 (publication), возраст <= 2 лет",
+        "z_30=1.54 >= 1.2",
+        "accel=0.00 >= -1.0",
+        "baseline_ratio=0.25 <= 0.5"
+      ]
+    },
+    {
+      "rank": 23,
+      "book_id": "wd:Q139714377",
+      "title": "Automatic Noodle",
+      "stream": "new_wave",
+      "score": 1.4543,
+      "age_category": "new",
+      "first_published_year": 2025,
+      "z_score_30": 1.4543,
+      "accel_7_30": -0.3443,
+      "views_30": 791,
+      "ru_share_30": 0.0,
+      "flags": [
+        "world_leads_ru"
+      ],
+      "reasons": [
+        "mu30=26.37 (порог 5.0)",
+        "active_days_30=30 (порог 10)",
+        "новинка: год=2025 (publication), возраст <= 2 лет",
+        "z_30=1.45 >= 1.2",
+        "accel=-0.34 >= -1.0",
+        "baseline_ratio=0.31 <= 0.5"
+      ]
+    },
+    {
+      "rank": 24,
+      "book_id": "wd:Q133222443",
+      "title": "Glorious Exploits",
+      "stream": "new_wave",
+      "score": 1.2829,
+      "age_category": "new",
+      "first_published_year": 2024,
+      "z_score_30": 1.2829,
+      "accel_7_30": -0.584,
+      "views_30": 2072,
+      "ru_share_30": 0.0,
+      "flags": [
+        "world_leads_ru"
+      ],
+      "reasons": [
+        "mu30=69.07 (порог 5.0)",
+        "active_days_30=30 (порог 10)",
+        "новинка: год=2024 (publication), возраст <= 2 лет",
+        "z_30=1.28 >= 1.2",
+        "accel=-0.58 >= -1.0",
+        "baseline_ratio=0.35 <= 0.5"
+      ]
+    }
+  ],
+  "directions": [
+    {
+      "rank": 1,
+      "direction_id": "dir:e207a92327e5",
+      "macro_region": "Российская империя",
+      "genre": "Не определено",
+      "form": "проза",
+      "score": 14.0409,
+      "trend_books": 7,
+      "avg_z": 1.8805,
+      "ru_views": 33520,
+      "world_views": 41493,
+      "top_book_ids": [
+        "wd:Q3208630",
+        "wd:Q2467862",
+        "wd:Q4184743",
+        "wd:Q3226084",
+        "wd:Q4406924"
+      ]
+    },
+    {
+      "rank": 2,
+      "direction_id": "dir:c6dc0f936741",
+      "macro_region": "Северная Америка",
+      "genre": "Не определено",
+      "form": "проза",
+      "score": 8.3084,
+      "trend_books": 4,
+      "avg_z": 1.8217,
+      "ru_views": 618,
+      "world_views": 21794,
+      "top_book_ids": [
+        "wd:Q142392843",
+        "wd:Q140680470",
+        "wd:Q125176536",
+        "wd:Q139714377"
+      ]
+    },
+    {
+      "rank": 3,
+      "direction_id": "dir:4af9429502cc",
+      "macro_region": "Российская империя",
+      "genre": "бытовой жанр",
+      "form": "проза",
+      "score": 4.8121,
+      "trend_books": 2,
+      "avg_z": 2.2473,
+      "ru_views": 1355,
+      "world_views": 34,
+      "top_book_ids": [
+        "wd:Q3226328",
+        "wd:Q3224080"
+      ]
+    },
+    {
+      "rank": 4,
+      "direction_id": "dir:92fce7042ee8",
+      "macro_region": "Западная Европа",
+      "genre": "Не определено",
+      "form": "проза",
+      "score": 2.8387,
+      "trend_books": 2,
+      "avg_z": 1.4194,
+      "ru_views": 0,
+      "world_views": 2459,
+      "top_book_ids": [
+        "wd:Q136470887",
+        "wd:Q133222443"
+      ]
+    }
+  ],
+  "nobel_cases": [
+    {
+      "book_id": "wd:Q13368904",
+      "title": "For sale, baby shoes, never worn",
+      "z_score_30": 0.7547,
+      "accel_7_30": -0.227,
+      "views_30": 66300,
+      "stream": null
+    },
+    {
+      "book_id": "wd:Q18449383",
+      "title": "Время секонд хэнд",
+      "z_score_30": 0.4244,
+      "accel_7_30": -0.431,
+      "views_30": 4665,
+      "stream": null
+    }
+  ]
+}

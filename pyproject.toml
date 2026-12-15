@@ -1,0 +1,25 @@
+[project]
+name = "littrend"
+version = "0.1.0"
+description = "ЛитТренд: аналитика читательского спроса и ранних трендов"
+requires-python = ">=3.11"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["."]
+exclude = ["legacy_archive", ".venv", "data"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+markers = [
+    "slow: проверки на реальном снимке DuckDB (можно пропускать через -m 'not slow')",
+]
+addopts = "-ra"

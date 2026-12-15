@@ -1,0 +1,958 @@
+{
+  "environment": {
+    "python": "3.11.5",
+    "platform": "Windows-10-10.0.22631-SP0",
+    "generated_at": "2026-12-14T05:23:19",
+    "torch": "2.14.1+cu126",
+    "cuda_available": true
+  },
+  "dataset": {
+    "db": "data/littrend_demo.duckdb",
+    "as_of": 20261212,
+    "schema_version": 5,
+    "manifest": {
+      "schema_version": 5,
+      "run_id": "run:20261214T031636:fed2fd",
+      "built_at": "2026-12-14T04:39:22",
+      "params": {
+        "days": 365,
+        "min_books": 500,
+        "projects": [
+          "ru.wikipedia.org",
+          "en.wikipedia.org",
+          "ja.wikipedia.org",
+          "es.wikipedia.org",
+          "fr.wikipedia.org",
+          "de.wikipedia.org"
+        ],
+        "max_books": 1500,
+        "top_days": 1,
+        "published_after": "2015-01-01",
+        "max_laureates": 120,
+        "sitelink_languages": [
+          "ru",
+          "en"
+        ],
+        "sitelink_limit": 1200,
+        "new_book_quota_share": 0.2,
+        "ru_book_quota_share": 0.4,
+        "end_date": "2026-12-13"
+      },
+      "summary": {
+        "books": 1500,
+        "books_with_series": 1500,
+        "fact_rows": 2227290,
+        "directions": 750,
+        "sources": 12,
+        "date_min": 20251214,
+        "date_max": 20261213,
+        "zero_view_share": 0.1164
+      },
+      "origin": {
+        "ru_work": 610,
+        "translated": 619,
+        "world_work": 271
+      },
+      "discovery_sources": {
+        "wikidata_recent": 144,
+        "wikidata_literary_ru": 2396,
+        "wikidata_recent_ru": 31,
+        "wikidata_russian_ru": 1099,
+        "wikidata_literary_en": 1243,
+        "wikidata_recent_en": 308,
+        "nobel": 7579,
+        "openlibrary_daily": 100,
+        "openlibrary_weekly": 26,
+        "openlibrary_monthly": 13
+      },
+      "book_discovery_sources": {
+        "wikidata_russian_ru": 524,
+        "wikidata_literary_ru": 641,
+        "nobel": 19,
+        "wikidata_literary_en": 18,
+        "wikidata_recent_ru": 27,
+        "wikidata_recent_en": 271
+      },
+      "sources": [
+        {
+          "source_id": "wikimedia",
+          "status": "degraded",
+          "requests": 6108,
+          "errors": 6,
+          "message": "top de.wikipedia.org 2026-12-13: статус 404"
+        },
+        {
+          "source_id": "wikidata",
+          "status": "ok",
+          "requests": 333,
+          "errors": 0,
+          "message": null
+        },
+        {
+          "source_id": "openlibrary",
+          "status": "ok",
+          "requests": 3,
+          "errors": 0,
+          "message": null
+        },
+        {
+          "source_id": "nobel",
+          "status": "ok",
+          "requests": 1,
+          "errors": 0,
+          "message": null
+        },
+        {
+          "source_id": "rss",
+          "status": "ok",
+          "requests": 1,
+          "errors": 0,
+          "message": null
+        },
+        {
+          "source_id": "ru_lists",
+          "status": "ok",
+          "requests": 5,
+          "errors": 0,
+          "message": null
+        }
+      ],
+      "export_path": "data/littrend_demo.duckdb",
+      "export_path_relative": true
+    }
+  },
+  "queries": [
+    {
+      "query": "бухари",
+      "relevant": [
+        "wd:Q1023470"
+      ]
+    },
+    {
+      "query": "ночной",
+      "relevant": [
+        "wd:Q1042011"
+      ]
+    },
+    {
+      "query": "занятости",
+      "relevant": [
+        "wd:Q1047156"
+      ]
+    },
+    {
+      "query": "физика",
+      "relevant": [
+        "wd:Q1051198"
+      ]
+    },
+    {
+      "query": "дзицуроку",
+      "relevant": [
+        "wd:Q1052981"
+      ]
+    },
+    {
+      "query": "галльской",
+      "relevant": [
+        "wd:Q106199"
+      ]
+    },
+    {
+      "query": "евангелие",
+      "relevant": [
+        "wd:Q107388"
+      ]
+    },
+    {
+      "query": "ларусс",
+      "relevant": [
+        "wd:Q1074085"
+      ]
+    },
+    {
+      "query": "чжуан",
+      "relevant": [
+        "wd:Q1074987"
+      ]
+    },
+    {
+      "query": "защита",
+      "relevant": [
+        "wd:Q1083331"
+      ]
+    },
+    {
+      "query": "pilgrims",
+      "relevant": [
+        "wd:Q108837890"
+      ]
+    },
+    {
+      "query": "рожера",
+      "relevant": [
+        "wd:Q1089336"
+      ]
+    },
+    {
+      "query": "раковый",
+      "relevant": [
+        "wd:Q1093483"
+      ]
+    },
+    {
+      "query": "рудин",
+      "relevant": [
+        "wd:Q1094891"
+      ]
+    },
+    {
+      "query": "гекзаметр",
+      "relevant": [
+        "wd:Q109548"
+      ]
+    },
+    {
+      "query": "площадь",
+      "relevant": [
+        "wd:Q1107782"
+      ]
+    },
+    {
+      "query": "инквизитор",
+      "relevant": [
+        "wd:Q1113102"
+      ]
+    },
+    {
+      "query": "бременские",
+      "relevant": [
+        "wd:Q112015"
+      ]
+    },
+    {
+      "query": "egyptian",
+      "relevant": [
+        "wd:Q112458168"
+      ]
+    },
+    {
+      "query": "двенадцать",
+      "relevant": [
+        "wd:Q112577"
+      ]
+    },
+    {
+      "query": "прохарчин",
+      "relevant": [
+        "wd:Q1128950"
+      ]
+    },
+    {
+      "query": "дядюшкин",
+      "relevant": [
+        "wd:Q1129859"
+      ]
+    },
+    {
+      "query": "оскорблённые",
+      "relevant": [
+        "wd:Q1130546"
+      ]
+    },
+    {
+      "query": "видение",
+      "relevant": [
+        "wd:Q1134288"
+      ]
+    },
+    {
+      "query": "смерть",
+      "relevant": [
+        "wd:Q1136104"
+      ]
+    },
+    {
+      "query": "нана",
+      "relevant": [
+        "wd:Q1138346"
+      ]
+    },
+    {
+      "query": "карбункул",
+      "relevant": [
+        "wd:Q1140678"
+      ]
+    },
+    {
+      "query": "кавалера",
+      "relevant": [
+        "wd:Q1141032"
+      ]
+    },
+    {
+      "query": "почему",
+      "relevant": [
+        "wd:Q1141184"
+      ]
+    },
+    {
+      "query": "тюльпан",
+      "relevant": [
+        "wd:Q1141764"
+      ]
+    }
+  ],
+  "scenarios": [
+    {
+      "name": "small:all",
+      "contour": "all",
+      "limit": 10,
+      "include_service": false,
+      "sort": "rank",
+      "group": "none",
+      "timings_ms": {
+        "trends_now": 25.814,
+        "trends_rising": 20.222,
+        "directions": 68.013,
+        "clusters": 33.139,
+        "search": 532.104,
+        "search_relevance": 479.034,
+        "explain": 49.92,
+        "serialize": 0.688
+      },
+      "stage_buckets": {
+        "collect_ms": 0.0,
+        "process_ms": 1208.246,
+        "respond_ms": 0.688
+      },
+      "counts": {
+        "trends_now": 10,
+        "trends_rising": 1,
+        "directions": 4,
+        "clusters": 8,
+        "total_items": 23,
+        "queries": 30
+      },
+      "degradation": {
+        "opinion_missing": 0,
+        "explain_missing": 0,
+        "items": 10,
+        "opinion_missing_share": 0.0,
+        "explain_missing_share": 0.0
+      },
+      "ir": {
+        "queries": 30.0,
+        "precision_at_k": 0.855,
+        "recall_at_k": 1.0,
+        "mrr": 0.8861,
+        "ndcg_at_k": 0.9151
+      },
+      "ir_relevance": {
+        "queries": 30.0,
+        "precision_at_k": 0.855,
+        "recall_at_k": 1.0,
+        "mrr": 0.9389,
+        "ndcg_at_k": 0.9544
+      },
+      "verification": {
+        "cards": 10,
+        "claims_verified": 101,
+        "claims_total": 101,
+        "verified_share": 1.0
+      }
+    },
+    {
+      "name": "small:ru",
+      "contour": "ru",
+      "limit": 10,
+      "include_service": false,
+      "sort": "rank",
+      "group": "none",
+      "timings_ms": {
+        "trends_now": 19.185,
+        "trends_rising": 18.491,
+        "directions": 78.645,
+        "clusters": 31.267,
+        "search": 482.695,
+        "search_relevance": 460.37,
+        "explain": 47.953,
+        "serialize": 0.671
+      },
+      "stage_buckets": {
+        "collect_ms": 0.0,
+        "process_ms": 1138.606,
+        "respond_ms": 0.671
+      },
+      "counts": {
+        "trends_now": 10,
+        "trends_rising": 1,
+        "directions": 3,
+        "clusters": 8,
+        "total_items": 22,
+        "queries": 30
+      },
+      "degradation": {
+        "opinion_missing": 0,
+        "explain_missing": 0,
+        "items": 10,
+        "opinion_missing_share": 0.0,
+        "explain_missing_share": 0.0
+      },
+      "ir": {
+        "queries": 30.0,
+        "precision_at_k": 0.855,
+        "recall_at_k": 1.0,
+        "mrr": 0.8861,
+        "ndcg_at_k": 0.9151
+      },
+      "ir_relevance": {
+        "queries": 30.0,
+        "precision_at_k": 0.855,
+        "recall_at_k": 1.0,
+        "mrr": 0.9389,
+        "ndcg_at_k": 0.9544
+      },
+      "verification": {
+        "cards": 10,
+        "claims_verified": 100,
+        "claims_total": 100,
+        "verified_share": 1.0
+      }
+    },
+    {
+      "name": "small:world",
+      "contour": "world",
+      "limit": 10,
+      "include_service": false,
+      "sort": "rank",
+      "group": "none",
+      "timings_ms": {
+        "trends_now": 19.383,
+        "trends_rising": 17.789,
+        "directions": 57.123,
+        "clusters": 31.408,
+        "search": 463.224,
+        "search_relevance": 466.2,
+        "explain": 47.539,
+        "serialize": 0.714
+      },
+      "stage_buckets": {
+        "collect_ms": 0.0,
+        "process_ms": 1102.666,
+        "respond_ms": 0.714
+      },
+      "counts": {
+        "trends_now": 10,
+        "trends_rising": 1,
+        "directions": 4,
+        "clusters": 8,
+        "total_items": 23,
+        "queries": 30
+      },
+      "degradation": {
+        "opinion_missing": 0,
+        "explain_missing": 0,
+        "items": 10,
+        "opinion_missing_share": 0.0,
+        "explain_missing_share": 0.0
+      },
+      "ir": {
+        "queries": 30.0,
+        "precision_at_k": 0.855,
+        "recall_at_k": 1.0,
+        "mrr": 0.8861,
+        "ndcg_at_k": 0.9151
+      },
+      "ir_relevance": {
+        "queries": 30.0,
+        "precision_at_k": 0.855,
+        "recall_at_k": 1.0,
+        "mrr": 0.9389,
+        "ndcg_at_k": 0.9544
+      },
+      "verification": {
+        "cards": 10,
+        "claims_verified": 107,
+        "claims_total": 107,
+        "verified_share": 1.0
+      }
+    },
+    {
+      "name": "medium:all",
+      "contour": "all",
+      "limit": 50,
+      "include_service": false,
+      "sort": "rank",
+      "group": "none",
+      "timings_ms": {
+        "trends_now": 18.972,
+        "trends_rising": 15.555,
+        "directions": 60.689,
+        "clusters": 31.419,
+        "search": 466.789,
+        "search_relevance": 449.943,
+        "explain": 106.778,
+        "serialize": 1.417
+      },
+      "stage_buckets": {
+        "collect_ms": 0.0,
+        "process_ms": 1150.145,
+        "respond_ms": 1.417
+      },
+      "counts": {
+        "trends_now": 23,
+        "trends_rising": 1,
+        "directions": 4,
+        "clusters": 8,
+        "total_items": 36,
+        "queries": 30
+      },
+      "degradation": {
+        "opinion_missing": 0,
+        "explain_missing": 0,
+        "items": 23,
+        "opinion_missing_share": 0.0,
+        "explain_missing_share": 0.0
+      },
+      "ir": {
+        "queries": 30.0,
+        "precision_at_k": 0.855,
+        "recall_at_k": 1.0,
+        "mrr": 0.8861,
+        "ndcg_at_k": 0.9151
+      },
+      "ir_relevance": {
+        "queries": 30.0,
+        "precision_at_k": 0.855,
+        "recall_at_k": 1.0,
+        "mrr": 0.9389,
+        "ndcg_at_k": 0.9544
+      },
+      "verification": {
+        "cards": 23,
+        "claims_verified": 237,
+        "claims_total": 237,
+        "verified_share": 1.0
+      }
+    },
+    {
+      "name": "medium:ru",
+      "contour": "ru",
+      "limit": 50,
+      "include_service": false,
+      "sort": "rank",
+      "group": "none",
+      "timings_ms": {
+        "trends_now": 18.598,
+        "trends_rising": 17.512,
+        "directions": 72.122,
+        "clusters": 30.385,
+        "search": 460.477,
+        "search_relevance": 442.572,
+        "explain": 65.681,
+        "serialize": 0.871
+      },
+      "stage_buckets": {
+        "collect_ms": 0.0,
+        "process_ms": 1107.347,
+        "respond_ms": 0.871
+      },
+      "counts": {
+        "trends_now": 14,
+        "trends_rising": 1,
+        "directions": 3,
+        "clusters": 8,
+        "total_items": 26,
+        "queries": 30
+      },
+      "degradation": {
+        "opinion_missing": 0,
+        "explain_missing": 0,
+        "items": 14,
+        "opinion_missing_share": 0.0,
+        "explain_missing_share": 0.0
+      },
+      "ir": {
+        "queries": 30.0,
+        "precision_at_k": 0.855,
+        "recall_at_k": 1.0,
+        "mrr": 0.8861,
+        "ndcg_at_k": 0.9151
+      },
+      "ir_relevance": {
+        "queries": 30.0,
+        "precision_at_k": 0.855,
+        "recall_at_k": 1.0,
+        "mrr": 0.9389,
+        "ndcg_at_k": 0.9544
+      },
+      "verification": {
+        "cards": 14,
+        "claims_verified": 142,
+        "claims_total": 142,
+        "verified_share": 1.0
+      }
+    },
+    {
+      "name": "medium:world",
+      "contour": "world",
+      "limit": 50,
+      "include_service": false,
+      "sort": "rank",
+      "group": "none",
+      "timings_ms": {
+        "trends_now": 20.223,
+        "trends_rising": 17.262,
+        "directions": 63.005,
+        "clusters": 31.558,
+        "search": 464.851,
+        "search_relevance": 444.318,
+        "explain": 112.008,
+        "serialize": 1.59
+      },
+      "stage_buckets": {
+        "collect_ms": 0.0,
+        "process_ms": 1153.225,
+        "respond_ms": 1.59
+      },
+      "counts": {
+        "trends_now": 23,
+        "trends_rising": 1,
+        "directions": 4,
+        "clusters": 8,
+        "total_items": 36,
+        "queries": 30
+      },
+      "degradation": {
+        "opinion_missing": 0,
+        "explain_missing": 0,
+        "items": 23,
+        "opinion_missing_share": 0.0,
+        "explain_missing_share": 0.0
+      },
+      "ir": {
+        "queries": 30.0,
+        "precision_at_k": 0.855,
+        "recall_at_k": 1.0,
+        "mrr": 0.8861,
+        "ndcg_at_k": 0.9151
+      },
+      "ir_relevance": {
+        "queries": 30.0,
+        "precision_at_k": 0.855,
+        "recall_at_k": 1.0,
+        "mrr": 0.9389,
+        "ndcg_at_k": 0.9544
+      },
+      "verification": {
+        "cards": 23,
+        "claims_verified": 237,
+        "claims_total": 237,
+        "verified_share": 1.0
+      }
+    },
+    {
+      "name": "full:all",
+      "contour": "all",
+      "limit": 200,
+      "include_service": false,
+      "sort": "rank",
+      "group": "none",
+      "timings_ms": {
+        "trends_now": 19.361,
+        "trends_rising": 16.143,
+        "directions": 56.752,
+        "clusters": 29.555,
+        "search": 453.343,
+        "search_relevance": 460.721,
+        "explain": 105.854,
+        "serialize": 1.453
+      },
+      "stage_buckets": {
+        "collect_ms": 0.0,
+        "process_ms": 1141.729,
+        "respond_ms": 1.453
+      },
+      "counts": {
+        "trends_now": 23,
+        "trends_rising": 1,
+        "directions": 4,
+        "clusters": 8,
+        "total_items": 36,
+        "queries": 30
+      },
+      "degradation": {
+        "opinion_missing": 0,
+        "explain_missing": 0,
+        "items": 23,
+        "opinion_missing_share": 0.0,
+        "explain_missing_share": 0.0
+      },
+      "ir": {
+        "queries": 30.0,
+        "precision_at_k": 0.855,
+        "recall_at_k": 1.0,
+        "mrr": 0.8861,
+        "ndcg_at_k": 0.9151
+      },
+      "ir_relevance": {
+        "queries": 30.0,
+        "precision_at_k": 0.855,
+        "recall_at_k": 1.0,
+        "mrr": 0.9389,
+        "ndcg_at_k": 0.9544
+      },
+      "verification": {
+        "cards": 23,
+        "claims_verified": 237,
+        "claims_total": 237,
+        "verified_share": 1.0
+      }
+    },
+    {
+      "name": "full:ru",
+      "contour": "ru",
+      "limit": 200,
+      "include_service": false,
+      "sort": "rank",
+      "group": "none",
+      "timings_ms": {
+        "trends_now": 18.354,
+        "trends_rising": 16.932,
+        "directions": 72.706,
+        "clusters": 30.34,
+        "search": 453.352,
+        "search_relevance": 456.013,
+        "explain": 66.83,
+        "serialize": 0.894
+      },
+      "stage_buckets": {
+        "collect_ms": 0.0,
+        "process_ms": 1114.527,
+        "respond_ms": 0.894
+      },
+      "counts": {
+        "trends_now": 14,
+        "trends_rising": 1,
+        "directions": 3,
+        "clusters": 8,
+        "total_items": 26,
+        "queries": 30
+      },
+      "degradation": {
+        "opinion_missing": 0,
+        "explain_missing": 0,
+        "items": 14,
+        "opinion_missing_share": 0.0,
+        "explain_missing_share": 0.0
+      },
+      "ir": {
+        "queries": 30.0,
+        "precision_at_k": 0.855,
+        "recall_at_k": 1.0,
+        "mrr": 0.8861,
+        "ndcg_at_k": 0.9151
+      },
+      "ir_relevance": {
+        "queries": 30.0,
+        "precision_at_k": 0.855,
+        "recall_at_k": 1.0,
+        "mrr": 0.9389,
+        "ndcg_at_k": 0.9544
+      },
+      "verification": {
+        "cards": 14,
+        "claims_verified": 142,
+        "claims_total": 142,
+        "verified_share": 1.0
+      }
+    },
+    {
+      "name": "full:world",
+      "contour": "world",
+      "limit": 200,
+      "include_service": false,
+      "sort": "rank",
+      "group": "none",
+      "timings_ms": {
+        "trends_now": 20.019,
+        "trends_rising": 18.617,
+        "directions": 55.645,
+        "clusters": 30.447,
+        "search": 449.657,
+        "search_relevance": 455.807,
+        "explain": 106.434,
+        "serialize": 1.399
+      },
+      "stage_buckets": {
+        "collect_ms": 0.0,
+        "process_ms": 1136.626,
+        "respond_ms": 1.399
+      },
+      "counts": {
+        "trends_now": 23,
+        "trends_rising": 1,
+        "directions": 4,
+        "clusters": 8,
+        "total_items": 36,
+        "queries": 30
+      },
+      "degradation": {
+        "opinion_missing": 0,
+        "explain_missing": 0,
+        "items": 23,
+        "opinion_missing_share": 0.0,
+        "explain_missing_share": 0.0
+      },
+      "ir": {
+        "queries": 30.0,
+        "precision_at_k": 0.855,
+        "recall_at_k": 1.0,
+        "mrr": 0.8861,
+        "ndcg_at_k": 0.9151
+      },
+      "ir_relevance": {
+        "queries": 30.0,
+        "precision_at_k": 0.855,
+        "recall_at_k": 1.0,
+        "mrr": 0.9389,
+        "ndcg_at_k": 0.9544
+      },
+      "verification": {
+        "cards": 23,
+        "claims_verified": 237,
+        "claims_total": 237,
+        "verified_share": 1.0
+      }
+    }
+  ],
+  "search_conditions": [
+    {
+      "name": "baseline",
+      "include_service": false,
+      "sort": "rank",
+      "group": "none",
+      "limit": 200,
+      "timings_ms": {
+        "baseline": 456.536,
+        "condition": 461.218,
+        "grouping": 0.004
+      },
+      "ir": {
+        "queries": 30.0,
+        "precision_at_k": 0.855,
+        "recall_at_k": 1.0,
+        "mrr": 0.8861,
+        "ndcg_at_k": 0.9151
+      },
+      "ir_baseline": {
+        "queries": 30.0,
+        "precision_at_k": 0.855,
+        "recall_at_k": 1.0,
+        "mrr": 0.8861,
+        "ndcg_at_k": 0.9151
+      },
+      "groups": []
+    },
+    {
+      "name": "relevance",
+      "include_service": false,
+      "sort": "relevance",
+      "group": "relevance",
+      "limit": 200,
+      "timings_ms": {
+        "baseline": 468.734,
+        "condition": 463.104,
+        "grouping": 430.214
+      },
+      "ir": {
+        "queries": 30.0,
+        "precision_at_k": 0.855,
+        "recall_at_k": 1.0,
+        "mrr": 0.9389,
+        "ndcg_at_k": 0.9544
+      },
+      "ir_baseline": {
+        "queries": 30.0,
+        "precision_at_k": 0.855,
+        "recall_at_k": 1.0,
+        "mrr": 0.8861,
+        "ndcg_at_k": 0.9151
+      },
+      "groups": [
+        {
+          "key": "medium",
+          "count": 45
+        },
+        {
+          "key": "low",
+          "count": 4
+        },
+        {
+          "key": "high",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "include_service",
+      "include_service": true,
+      "sort": "rank",
+      "group": "none",
+      "limit": 200,
+      "timings_ms": {
+        "baseline": 438.217,
+        "condition": 420.005,
+        "grouping": 0.003
+      },
+      "ir": {
+        "queries": 30.0,
+        "precision_at_k": 0.855,
+        "recall_at_k": 1.0,
+        "mrr": 0.8861,
+        "ndcg_at_k": 0.9151
+      },
+      "ir_baseline": {
+        "queries": 30.0,
+        "precision_at_k": 0.855,
+        "recall_at_k": 1.0,
+        "mrr": 0.8861,
+        "ndcg_at_k": 0.9151
+      },
+      "groups": []
+    }
+  ],
+  "summary": {
+    "scenarios": 9,
+    "best_ir_scenario": "small:all",
+    "best_ndcg_at_k": 0.9151,
+    "slowest_scenario": "small:all",
+    "slowest_total_ms": 1208.934,
+    "best_search_condition": "relevance",
+    "best_search_ndcg_at_k": 0.9544,
+    "baseline_ndcg_at_k": 0.9151
+  },
+  "live": {
+    "titles": [
+      "Война и мир",
+      "Мастер и Маргарита"
+    ],
+    "results": [
+      {
+        "title": "Война и мир",
+        "status": "ok",
+        "elapsed_ms": 3078.067,
+        "degraded": [],
+        "review_count": 6
+      },
+      {
+        "title": "Мастер и Маргарита",
+        "status": "ok",
+        "elapsed_ms": 3329.816,
+        "degraded": [],
+        "review_count": 6
+      }
+    ]
+  }
+}

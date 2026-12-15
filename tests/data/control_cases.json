@@ -1,0 +1,172 @@
+{
+  "version": 1,
+  "as_of": "2026-12-08",
+  "description": "Черновик контрольного набора Этапа 2: реальные книги снимка data/littrend_demo.duckdb. Используется только scripts/calibrate_trends.py и тестами, детектор эти названия не читает.",
+  "cases": [
+    {
+      "case_id": "new_ru_america",
+      "wikidata_id": "Q140680470",
+      "title": "Обещай мне, Америка",
+      "expected_stream": "new_wave",
+      "note": "RU-новинка 2026, z=2.67, последний месяц в 7.8 раза выше годовой базы"
+    },
+    {
+      "case_id": "new_world_harvest",
+      "wikidata_id": "Q126390804",
+      "title": "Рассвет жатвы",
+      "expected_stream": "new_wave",
+      "note": "Мировая новинка 2025 с самым большим объемом просмотров"
+    },
+    {
+      "case_id": "new_world_seconds",
+      "wikidata_id": "Q135084451",
+      "title": "The Man Who Saw Seconds",
+      "expected_stream": "new_wave",
+      "note": "Новинка 2024, z=2.19 при малом абсолютном объеме"
+    },
+    {
+      "case_id": "new_ru_end_everything",
+      "wikidata_id": "Q140751909",
+      "title": "The End of Everything",
+      "expected_stream": "new_wave",
+      "note": "RU-новинка 2026, z=1.72"
+    },
+    {
+      "case_id": "new_world_sunny_place",
+      "wikidata_id": "Q131401911",
+      "title": "A Sunny Place for Shady People",
+      "expected_stream": "new_wave",
+      "note": "Граничный кейс: z=1.61, слабое ускорение последней недели"
+    },
+    {
+      "case_id": "second_hunger_games",
+      "wikidata_id": "Q11678",
+      "title": "Голодные игры",
+      "expected_stream": "second_wave",
+      "note": "Бэклист 2008, z=2.84, устойчивость 1.0"
+    },
+    {
+      "case_id": "second_silmarillion",
+      "wikidata_id": "Q79762",
+      "title": "Сильмариллион",
+      "expected_stream": "second_wave",
+      "note": "Классика 1977, z=2.56, мировой контур опережает RU"
+    },
+    {
+      "case_id": "second_lost_road",
+      "wikidata_id": "Q502579",
+      "title": "Утраченный путь и другие истории",
+      "expected_stream": "second_wave",
+      "note": "Классика 1987, z=1.97"
+    },
+    {
+      "case_id": "second_secret_service",
+      "wikidata_id": "Q2136755",
+      "title": "На секретной службе Её Величества",
+      "expected_stream": "second_wave",
+      "note": "Классика 1963, z=1.67, устойчивость 0.9"
+    },
+    {
+      "case_id": "second_notre_dame",
+      "wikidata_id": "Q191380",
+      "title": "Собор Парижской Богоматери",
+      "expected_stream": "second_wave",
+      "note": "Граничный по persistence: z=1.67, persistence=0.5; проходит только при пороге <= 0.5"
+    },
+    {
+      "case_id": "early_venus_fur",
+      "wikidata_id": "Q677592",
+      "title": "Венера в мехах",
+      "expected_stream": "rising_early",
+      "note": "Ранний сигнал: accel=1.29 при z=0.78, мировой контур впереди RU"
+    },
+    {
+      "case_id": "nobel_baby_shoes",
+      "wikidata_id": "Q13368904",
+      "title": "For sale, baby shoes, never worn",
+      "expected_stream": null,
+      "expected_nobel": true,
+      "note": "Нобелевский автор, z=0.75: должен попасть в нобелевский список даже без потока"
+    },
+    {
+      "case_id": "nobel_doctor_faustus",
+      "wikidata_id": "Q386431",
+      "title": "Доктор Фаустус",
+      "expected_stream": null,
+      "expected_nobel": true,
+      "note": "Нобелевский автор, z=0.34, accel=1.08"
+    },
+    {
+      "case_id": "nobel_tonio_kroger",
+      "wikidata_id": "Q692988",
+      "title": "Тонио Крёгер",
+      "expected_stream": null,
+      "expected_nobel": true,
+      "note": "Нобелевский автор, z=0.33, accel=1.64"
+    },
+    {
+      "case_id": "second_gambler_dostoevsky",
+      "wikidata_id": "Q223688",
+      "title": "Игрок",
+      "author": "Достоевский",
+      "expected_stream": "second_wave",
+      "note": "Эталонный кейс из ROADMAP (роман 1866 г.); проверяем честно, попал ли он в снимок. Одноимённый роман Иэна Бэнкса (Q467139) не путать."
+    },
+    {
+      "case_id": "negative_romans",
+      "wikidata_id": "Q48203",
+      "title": "Послание к Римлянам",
+      "expected_stream": null,
+      "note": "Стабильная классика без всплеска, z=-1.69"
+    },
+    {
+      "case_id": "negative_kybalion",
+      "wikidata_id": "Q664103",
+      "title": "Кибалион",
+      "expected_stream": null,
+      "note": "Стабильный интерес, z=-1.63, устойчивость 0.0"
+    },
+    {
+      "case_id": "negative_cholera",
+      "wikidata_id": "Q499396",
+      "title": "Любовь во время холеры",
+      "expected_stream": null,
+      "note": "Нобелевский автор без всплеска, z=-1.48"
+    },
+    {
+      "case_id": "negative_new_york_trilogy",
+      "wikidata_id": "Q1215203",
+      "title": "The New York Trilogy",
+      "expected_stream": null,
+      "note": "Мировая классика без всплеска, z=-1.39"
+    },
+    {
+      "case_id": "negative_three_kingdoms",
+      "wikidata_id": "Q70806",
+      "title": "Троецарствие",
+      "expected_stream": null,
+      "note": "Классика без всплеска, z=-1.37"
+    },
+    {
+      "case_id": "negative_wrath_triple_goddess",
+      "wikidata_id": "Q124328485",
+      "title": "Wrath of the Triple Goddess",
+      "expected_stream": null,
+      "note": "Новинка 2024 без свежего всплеска: ratio=0.65, accel=0.18"
+    },
+    {
+      "case_id": "negative_karla_choice",
+      "wikidata_id": "Q130604137",
+      "title": "Karla's Choice",
+      "expected_stream": null,
+      "note": "Новинка 2024 с умеренным z=1.02, но без концентрации в последнем месяце"
+    },
+    {
+      "case_id": "negative_river_kingdoms",
+      "wikidata_id": "Q70827",
+      "title": "Речные заводи",
+      "expected_stream": null,
+      "note": "Классика с сильным ускорением последней недели (accel=1.58), но z=0.14 ниже порога раннего сигнала; объем 1737 не отсекается потолком 3099"
+    }
+  ]
+}
